@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>PING — Меньше хаоса. Больше ясности.</title>
+  <script src="https://telegram.org"></script>
+  <style>
+    :root {
+      --bg: #0D0E0E;
+      --surface: #171A18;
+      --surface-elevated: #202422;
+      --accent: #A9C2AD;
+      --accent-soft: rgba(169, 194, 173, 0.14);
+      --text: #F4F6F4;
+      --muted: #7C857E;
+      --divider: rgba(255, 255, 255, 0.08);
+      --squircle-dark: #1A1D1B;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', Roboto, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 18px 20px 104px;
+      line-height: 1.4;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ================= SPLASH / INTRO ANIMATION ================= */
+    .splash-screen {
+      position: fixed;
+      inset: 0;
+      background-color: var(--bg);
+      z-index: 9999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.55s;
+    }
+
+    .splash-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+    }
+
+    .splash-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      animation: logoPop 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .splash-word {
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      color: var(--text);
+      padding-left: 0.24em;
+    }
+
+    .splash-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 18px rgba(169, 194, 173, 0.7);
+      animation: dotPulse 1.1s ease-in-out infinite;
+    }
+
+    .splash-tagline {
+      margin-top: 12px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      opacity: 0;
+      animation: taglineFade 0.6s ease 0.25s forwards;
+    }
+
+    @keyframes logoPop {
+      0% {
+        opacity: 0;
+        transform: scale(0.88) translateY(10px);
+        filter: blur(8px);
+      }
+      100% {
+        opacity: 1;
+        transform: scale(1) translateY(0);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes dotPulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.45); opacity: 0.65; }
+    }
+
+    @keyframes taglineFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Каскадное появление элементов после закрытия заставки */
+    .stagger {
+      opacity: 0;
+      transform: translateY(16px);
+      filter: blur(4px);
+      transition:
+        opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+        filter 0.6s ease;
+    }
+
+    body.app-ready .stagger {
+      opacity: 1;
+      transform: translateY(0);
+      filter: blur(0);
+    }
+
+    body.app-ready .delay-1 { transition-delay: 0.05s; }
+    body.app-ready .delay-2 { transition-delay: 0.14s; }
+    body.app-ready .delay-3 { transition-delay: 0.23s; }
+    body.app-ready .delay-4 { transition-delay: 0.32s; }
+    body.app-ready .delay-5 { transition-delay: 0.40s; }
+
+    /* ================= MAIN UI STYLES ================= */
+    .kicker {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .kicker-dot {
+      width: 4px;
+      height: 4px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .hero-block {
+      margin-bottom: 26px;
+    }
+
+    .hero-metric {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 6px;
+    }
+
+    .hero-number {
+      font-size: 56px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--text);
+    }
+
+    .hero-unit {
+      font-size: 22px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.02em;
+    }
+
+    .hero-sub {
+      font-size: 15px;
+      color: var(--muted);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 3px;
+      background: var(--divider);
+      border-radius: 99px;
+      margin-top: 16px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 99px;
+      transition: width 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .list-group {
+      margin-top: 8px;
+      margin-bottom: 24px;
+    }
+
+    .row-item {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 15px 0;
+      border-bottom: 1px solid var(--divider);
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.15s ease;
+    }
+
+    .row-item:last-child {
+      border-bottom: none;
+    }
+
+    .row-item:active {
+      opacity: 0.7;
+      transform: scale(0.99);
+    }
+
+    .squircle {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--squircle-dark);
+      border: 1px solid var(--divider);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      transition: all 0.2s ease;
+    }
+
+    .squircle.light {
+      background: #F4F6F4;
+      color: #0D0E0E;
+      border: none;
+    }
+
+    .squircle.sage {
+      background: var(--accent);
+      color: #0D0E0E;
+      border: none;
+    }
+
+    .row-content {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .row-title {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      margin-bottom: 2px;
+      word-break: break-word;
+    }
+
+    .row-title.done {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+
+    .row-subtitle {
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .row-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    .row-value {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .row-value.plus {
+      color: var(--accent);
+    }
+
+    .del-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 20px;
+      line-height: 1;
+      padding: 4px 6px;
+      cursor: pointer;
+    }
+
+    .input-box {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    input, select {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      color: var(--text);
+      padding: 13px 15px;
+      border-radius: 14px;
+      font-size: 15px;
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    input::placeholder {
+      color: var(--muted);
+    }
+
+    input:focus, select:focus {
+      border-color: var(--accent);
+    }
+
+    .btn-primary {
+      background: #F4F6F4;
+      color: #0D0E0E;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 18px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.12s, opacity 0.15s;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.97);
+      opacity: 0.9;
+    }
+
+    .btn-sage {
+      background: var(--accent);
+      color: #0D0E0E;
+      width: 100%;
+      margin-top: 8px;
+    }
+
+    .pill-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 20px;
+      overflow-x: auto;
+    }
+
+    .pill {
+      background: var(--surface);
+      border: 1px solid var(--divider);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 500;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .pill span {
+      color: var(--accent);
+      font-weight: 600;
+      margin-left: 4px;
+    }
+
+    .section {
+      display: none;
+      animation: tabSwitch 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .section.active {
+      display: block;
+    }
+
+    @keyframes tabSwitch {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: rgba(13, 14, 14, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-top: 1px solid var(--divider);
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 8px calc(12px + env(safe-area-inset-bottom));
+      z-index: 100;
+      transform: translateY(100%);
+      transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.25s;
+    }
+
+    body.app-ready .nav {
+      transform: translateY(0);
+    }
+
+    .nav-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 500;
+      cursor: pointer;
+      padding: 4px 10px;
+      transition: color 0.15s;
+    }
+
+    .nav-item.active {
+      color: var(--text);
+    }
+
+    .nav-item.active svg {
+      stroke: var(--accent);
+    }
+
+    .nav-item svg {
+      width: 21px;
+      height: 21px;
+      stroke-width: 1.9;
+    }
+
+    .empty-msg {
+      padding: 32px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- INTRO SPLASH SCREEN -->
+  <div class="splash-screen" id="splashScreen">
+    <div class="splash-logo-wrap">
+      <div class="splash-word">PING</div>
+      <div class="splash-dot"></div>
+    </div>
