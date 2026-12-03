@@ -7,374 +7,139 @@
   <script src="https://telegram.org"></script>
   <style>
     :root {
-      --bg: #0D0E0E;
-      --surface: #171A18;
-      --surface-elevated: #202422;
-      --accent: #A9C2AD;
-      --accent-soft: rgba(169, 194, 173, 0.14);
-      --text: #F4F6F4;
-      --muted: #7C857E;
-      --divider: rgba(255, 255, 255, 0.08);
-      --squircle-dark: #1A1D1B;
+      --bg: #0D0E0E; --surface: #171A18; --accent: #A9C2AD;
+      --text: #F4F6F4; --muted: #7C857E; --divider: rgba(255,255,255,0.08);
     }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      -webkit-tap-highlight-color: transparent;
-      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', Roboto, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      padding: 18px 20px 104px;
-      line-height: 1.4;
-      overflow-x: hidden;
-      -webkit-font-smoothing: antialiased;
-    }
-
-    /* ================= SPLASH / INTRO ANIMATION ================= */
-    .splash-screen {
-      position: fixed;
-      inset: 0;
-      background-color: var(--bg);
-      z-index: 9999;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      pointer-events: none;
-      transition: opacity 0.5s ease, visibility 0.5s;
-    }
-
-    .splash-screen.hidden {
-      opacity: 0;
-      visibility: hidden;
-      display: none;
-    }
-
-    .splash-logo-wrap {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      animation: logoPop 0.75s cubic-bezier(0.16, 1, 0.3, 1) forwards;
-    }
-
-    .splash-word {
-      font-size: 32px;
-      font-weight: 700;
-      letter-spacing: 0.24em;
-      color: var(--text);
-      padding-left: 0.24em;
-    }
-
-    .splash-dot {
-      width: 9px;
-      height: 9px;
-      border-radius: 50%;
-      background: var(--accent);
-      box-shadow: 0 0 18px rgba(169, 194, 173, 0.7);
-      animation: dotPulse 1s ease-in-out infinite;
-    }
-
-    .splash-tagline {
-      margin-top: 12px;
-      font-size: 12px;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--muted);
-    }
-
-    @keyframes logoPop {
-      0% { opacity: 0; transform: scale(0.9) translateY(8px); }
-      100% { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    @keyframes dotPulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.4); opacity: 0.65; }
-    }
-
-    .stagger {
-      opacity: 0;
-      transform: translateY(14px);
-      transition: opacity 0.5s ease, transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-    }
-
-    body.app-ready .stagger {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    body.app-ready .delay-1 { transition-delay: 0.04s; }
-    body.app-ready .delay-2 { transition-delay: 0.10s; }
-    body.app-ready .delay-3 { transition-delay: 0.16s; }
-    body.app-ready .delay-4 { transition-delay: 0.22s; }
-    body.app-ready .delay-5 { transition-delay: 0.28s; }
-
-    /* ================= MAIN UI STYLES ================= */
-    .kicker {
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .kicker-dot {
-      width: 4px;
-      height: 4px;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    .hero-block { margin-bottom: 26px; }
-
-    .hero-metric {
-      display: flex;
-      align-items: baseline;
-      gap: 10px;
-      margin-bottom: 6px;
-    }
-
-    .hero-number {
-      font-size: 56px;
-      font-weight: 700;
-      letter-spacing: -0.04em;
-      line-height: 1;
-      color: var(--text);
-    }
-
-    .hero-unit {
-      font-size: 22px;
-      font-weight: 600;
-      color: var(--text);
-      letter-spacing: -0.02em;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 18px 20px 100px; }
+    .splash { position: fixed; inset: 0; background: var(--bg); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; animation: hideSplash 0.45s ease 0.85s forwards; }
+    @keyframes hideSplash { to { opacity: 0; visibility: hidden; } }
+    .splash-logo { display: flex; align-items: center; gap: 6px; font-size: 32px; font-weight: 700; letter-spacing: 0.24em; }
+    .splash-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 16px rgba(169,194,173,0.7); }
+    .splash-sub { margin-top: 10px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .kicker { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
+    .hero { margin-bottom: 24px; }
+    .hero-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+    .hero-num { font-size: 54px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
+    .hero-unit { font-size: 22px; font-weight: 600; }
     .hero-sub { font-size: 15px; color: var(--muted); }
-
-    .progress-track {
-      width: 100%;
-      height: 3px;
-      background: var(--divider);
-      border-radius: 99px;
-      margin-top: 16px;
-      overflow: hidden;
-    }
-
-    .progress-fill {
-      height: 100%;
-      background: var(--accent);
-      border-radius: 99px;
-      transition: width 0.6s ease;
-    }
-
-    .list-group { margin-top: 8px; margin-bottom: 24px; }
-
-    .row-item {
-      display: flex;
-      align-items: center;
-      gap: 16px;
-      padding: 15px 0;
-      border-bottom: 1px solid var(--divider);
-      cursor: pointer;
-    }
-
-    .row-item:last-child { border-bottom: none; }
-    .row-item:active { opacity: 0.7; }
-
-    .squircle {
-      width: 48px;
-      height: 48px;
-      border-radius: 14px;
-      background: var(--squircle-dark);
-      border: 1px solid var(--divider);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-    }
-
-    .squircle.light { background: #F4F6F4; color: #0D0E0E; border: none; }
-    .squircle.sage { background: var(--accent); color: #0D0E0E; border: none; }
-
-    .row-content { flex: 1; min-width: 0; }
-
-    .row-title {
-      font-size: 17px;
-      font-weight: 600;
-      color: var(--text);
-      letter-spacing: -0.01em;
-      margin-bottom: 2px;
-      word-break: break-word;
-    }
-
-    .row-title.done { text-decoration: line-through; color: var(--muted); }
-    .row-subtitle { font-size: 13px; color: var(--muted); }
-
-    .row-right { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-    .row-value { font-size: 16px; font-weight: 600; color: var(--text); }
-    .row-value.plus { color: var(--accent); }
-
-    .del-btn {
-      background: none;
-      border: none;
-      color: var(--muted);
-      font-size: 20px;
-      line-height: 1;
-      padding: 4px 6px;
-      cursor: pointer;
-    }
-
-    .input-box { display: flex; gap: 8px; margin-bottom: 14px; }
-
-    input, select {
-      width: 100%;
-      background: var(--surface);
-      border: 1px solid var(--divider);
-      color: var(--text);
-      padding: 13px 15px;
-      border-radius: 14px;
-      font-size: 15px;
-      outline: none;
-    }
-
-    input::placeholder { color: var(--muted); }
-    input:focus, select:focus { border-color: var(--accent); }
-
-    .btn-primary {
-      background: #F4F6F4;
-      color: #0D0E0E;
-      border: none;
-      border-radius: 14px;
-      padding: 13px 18px;
-      font-size: 15px;
-      font-weight: 600;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .btn-sage {
-      background: var(--accent);
-      color: #0D0E0E;
-      width: 100%;
-      margin-top: 8px;
-    }
-
-    .pill-row { display: flex; gap: 8px; margin-bottom: 20px; overflow-x: auto; }
-
-    .pill {
-      background: var(--surface);
-      border: 1px solid var(--divider);
-      color: var(--text);
-      padding: 8px 14px;
-      border-radius: 99px;
-      font-size: 13px;
-      font-weight: 500;
-      white-space: nowrap;
-      cursor: pointer;
-    }
-
+    .bar-bg { width: 100%; height: 3px; background: var(--divider); border-radius: 99px; margin-top: 14px; overflow: hidden; }
+    .bar-fill { height: 100%; background: var(--accent); transition: width 0.4s ease; }
+    .pills { display: flex; gap: 8px; margin-bottom: 20px; overflow-x: auto; }
+    .pill { background: var(--surface); border: 1px solid var(--divider); padding: 8px 14px; border-radius: 99px; font-size: 13px; white-space: nowrap; cursor: pointer; }
     .pill span { color: var(--accent); font-weight: 600; margin-left: 4px; }
-
-    .section { display: none; }
-    .section.active { display: block; }
-
-    .nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      background: rgba(13, 14, 14, 0.94);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border-top: 1px solid var(--divider);
-      display: flex;
-      justify-content: space-around;
-      padding: 10px 8px calc(12px + env(safe-area-inset-bottom));
-      z-index: 100;
-    }
-
-    .nav-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      color: var(--muted);
-      font-size: 11px;
-      font-weight: 500;
-      cursor: pointer;
-      padding: 4px 10px;
-    }
-
-    .nav-item.active { color: var(--text); }
-    .nav-item.active svg { stroke: var(--accent); }
-    .nav-item svg { width: 21px; height: 21px; stroke-width: 1.9; }
-
-    .empty-msg { padding: 32px 0; text-align: center; color: var(--muted); font-size: 14px; }
+    .list { margin-top: 6px; margin-bottom: 20px; }
+    .row { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--divider); cursor: pointer; }
+    .row:last-child { border-bottom: none; }
+    .sq { width: 46px; height: 46px; border-radius: 14px; background: #1A1D1B; border: 1px solid var(--divider); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 13px; font-weight: 700; }
+    .sq.light { background: #F4F6F4; color: #0D0E0E; border: none; }
+    .sq.sage { background: var(--accent); color: #0D0E0E; border: none; }
+    .r-body { flex: 1; min-width: 0; }
+    .r-title { font-size: 16px; font-weight: 600; margin-bottom: 2px; word-break: break-word; }
+    .r-title.done { text-decoration: line-through; color: var(--muted); }
+    .r-sub { font-size: 13px; color: var(--muted); }
+    .del { background: none; border: none; color: var(--muted); font-size: 20px; padding: 4px 6px; cursor: pointer; }
+    .box { display: flex; gap: 8px; margin-bottom: 12px; }
+    input, select { width: 100%; background: var(--surface); border: 1px solid var(--divider); color: var(--text); padding: 12px 14px; border-radius: 14px; font-size: 15px; outline: none; }
+    .btn { background: #F4F6F4; color: #0D0E0E; border: none; border-radius: 14px; padding: 12px 18px; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+    .btn-sage { background: var(--accent); width: 100%; margin-top: 8px; }
+    .sec { display: none; }
+    .sec.active { display: block; }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(13,14,14,0.95); border-top: 1px solid var(--divider); display: flex; justify-content: space-around; padding: 10px 6px 14px; z-index: 100; }
+    .nav-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--muted); font-size: 11px; cursor: pointer; padding: 4px 8px; }
+    .nav-btn.active { color: var(--text); }
+    .nav-btn.active svg { stroke: var(--accent); }
+    .nav-btn svg { width: 20px; height: 20px; stroke-width: 1.9; }
   </style>
 </head>
 <body>
-
-  <!-- INTRO SPLASH SCREEN -->
-  <div class="splash-screen" id="splashScreen">
-    <div class="splash-logo-wrap">
-      <div class="splash-word">PING</div>
-      <div class="splash-dot"></div>
+  <div class="splash"><div class="splash-logo">PING<div class="splash-dot"></div></div><div class="splash-sub">Меньше хаоса • Больше ясности</div></div>
+  <div id="sec-home" class="sec active">
+    <div class="kicker"><span>PING</span><span class="dot"></span><span>TODAY</span></div>
+    <div class="hero">
+      <div class="hero-row"><div class="hero-num" id="hFrac">3/5</div><div class="hero-unit">задач</div></div>
+      <div class="hero-sub">Good evening. Твой день под контролем</div>
+      <div class="bar-bg"><div class="bar-fill" id="hBar" style="width:60%"></div></div>
     </div>
-    <div class="splash-tagline">Меньше хаоса • Больше ясности</div>
+    <div class="pills">
+      <div class="pill" onclick="go('notes')">Заметки <span id="pNotes">2</span></div>
+      <div class="pill" onclick="go('finance')">Баланс <span id="pBal">43 360 ₽</span></div>
+      <div class="pill" onclick="go('together')">Together <span>Beta</span></div>
+    </div>
+    <div class="kicker"><span>ТВОЙ ФОКУС СЕГОДНЯ</span></div>
+    <div class="list" id="hList"></div>
   </div>
-
-  <div id="sec-home" class="section active">
-    <div class="kicker stagger delay-1">
-      <span>PING</span>
-      <span class="kicker-dot"></span>
-      <span id="todayLabel">TODAY</span>
-    </div>
-
-    <div class="hero-block stagger delay-2">
-      <div class="hero-metric">
-        <div class="hero-number" id="heroTaskFraction">3/5</div>
-        <div class="hero-unit">задач</div>
-      </div>
-      <div class="hero-sub" id="greetingSub">Good evening. Твой день под контролем</div>
-      <div class="progress-track">
-        <div class="progress-fill" id="heroProgress" style="width: 60%;"></div>
-      </div>
-    </div>
-
-    <div class="pill-row stagger delay-3">
-      <div class="pill" onclick="switchTab('notes')">Заметки <span id="pillNotes">2</span></div>
-      <div class="pill" onclick="switchTab('finance')">Баланс <span id="pillBalance">43 360 ₽</span></div>
-      <div class="pill" onclick="switchTab('together')">Together <span>Beta</span></div>
-    </div>
-
-    <div class="kicker stagger delay-4" style="margin-top: 8px;">
-      <span>ТВОЙ ФОКУС СЕГОДНЯ</span>
-    </div>
-
-    <div class="list-group stagger delay-5" id="homeFocusList"></div>
+  <div id="sec-tasks" class="sec">
+    <div class="kicker"><span>PING</span><span class="dot"></span><span>TASKS</span></div>
+    <div class="hero"><div class="hero-row"><div class="hero-num" id="tLeft">2</div><div class="hero-unit">осталось</div></div><div class="hero-sub">Меньше хаоса — больше ясности</div></div>
+    <div class="box"><input id="tIn" placeholder="Новая задача..." /><select id="tPri" style="width:115px"><option>Важно</option><option selected>Сегодня</option><option>Позже</option></select><button class="btn" onclick="addT()">+</button></div>
+    <div class="list" id="tList"></div>
   </div>
-
-  <div id="sec-tasks" class="section">
-    <div class="kicker">
-      <span>PING</span>
-      <span class="kicker-dot"></span>
-      <span>TASKS</span>
+  <div id="sec-finance" class="sec">
+    <div class="kicker"><span>PING</span><span class="dot"></span><span>FINANCE</span></div>
+    <div class="hero"><div class="hero-row"><div class="hero-num" style="font-size:44px" id="fBal">43 360</div><div class="hero-unit">₽</div></div><div class="hero-sub" id="fSub">Доходы +45 000 ₽ • Расходы −1 640 ₽</div></div>
+    <div class="box"><input id="xTitle" placeholder="Операция..." /><input id="xAmt" type="number" placeholder="Сумма" style="width:115px" /></div>
+    <div class="box"><select id="xType"><option value="expense">− Расход</option><option value="income">+ Доход</option></select><select id="xCat"><option>Еда</option><option>Транспорт</option><option>Покупки</option><option>Доход</option><option>Другое</option></select><button class="btn" onclick="addX()">Добавить</button></div>
+    <div class="list" id="xList"></div>
+  </div>
+  <div id="sec-notes" class="sec">
+    <div class="kicker"><span>PING</span><span class="dot"></span><span>NOTES</span></div>
+    <div class="hero"><div class="hero-row"><div class="hero-num" id="nCnt">2</div><div class="hero-unit">заметки</div></div><div class="hero-sub">Быстрые записи и списки</div></div>
+    <div class="box"><input id="nTitle" placeholder="Заголовок..." /></div>
+    <div class="box"><input id="nBody" placeholder="Текст заметки..." /><button class="btn" onclick="addN()">+</button></div>
+    <div class="list" id="nList"></div>
+  </div>
+  <div id="sec-together" class="sec">
+    <div class="kicker"><span>СОВМЕСТНОЕ ПРОСТРАНСТВО</span><span class="dot"></span><span>PING</span></div>
+    <div class="hero"><div class="hero-row"><div class="hero-num">1+1</div><div class="hero-unit">вместе</div></div><div class="hero-sub">Общие списки и разделение трат:</div></div>
+    <div class="list">
+      <div class="row"><div class="sq light">PING</div><div class="r-body"><div class="r-title">общие задачи</div><div class="r-sub">синхронизация в реальном времени</div></div></div>
+      <div class="row"><div class="sq">₽</div><div class="r-body"><div class="r-title">разделение расходов</div><div class="r-sub">прозрачный учёт без таблиц</div></div></div>
     </div>
-
-    <div class="hero-block" style="margin-bottom: 20px;">
-      <div class="hero-metric">
-        <div class="hero-number" id="tasksActiveCount">2</div>
-        <div class="hero-unit">осталось</div>
+    <button class="btn btn-sage" onclick="alert('Ссылка-приглашение скопирована!')">Пригласить по ссылке</button>
+  </div>
+  <nav class="nav">
+    <div class="nav-btn active" data-t="home" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg><span>Home</span></div>
+    <div class="nav-btn" data-t="tasks" onclick="go('tasks')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Tasks</span></div>
+    <div class="nav-btn" data-t="finance" onclick="go('finance')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span>Finance</span></div>
+    <div class="nav-btn" data-t="notes" onclick="go('notes')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>Notes</span></div>
+    <div class="nav-btn" data-t="together" onclick="go('together')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Together</span></div>
+  </nav>
+  <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
+    try { if (tg) { tg.ready(); tg.expand(); tg.setHeaderColor('#0D0E0E'); tg.setBackgroundColor('#0D0E0E'); } } catch(e) {}
+    let st = JSON.parse(localStorage.getItem('ping_v4') || 'null') || {
+      t: [{id:1,txt:'Finish important tasks',p:'важно',d:true},{id:2,txt:'Track your spending',p:'сегодня',d:true},{id:3,txt:'Собрать MVP в Telegram',p:'сегодня',d:true},{id:4,txt:'Купить продукты',p:'сегодня',d:false},{id:5,txt:'Почитать книгу',p:'позже',d:false}],
+      n: [{id:1,t:'Концепция PING',b:'меньше хаоса — больше ясности'},{id:2,t:'Покупки',b:'авокадо, кофе, масло'}],
+      x: [{id:1,t:'Поступление',a:45000,tp:'income',c:'доход'},{id:2,t:'Кофе',a:650,tp:'expense',c:'еда'},{id:3,t:'Подписки',a:990,tp:'expense',c:'покупки'}]
+    };
+    const save = () => { localStorage.setItem('ping_v4', JSON.stringify(st)); draw(); };
+    const go = id => { document.querySelectorAll('.sec').forEach(e=>e.classList.remove('active')); document.querySelectorAll('.nav-btn').forEach(e=>e.classList.remove('active')); document.getElementById('sec-'+id).classList.add('active'); document.querySelector('.nav-btn[data-t="'+id+'"]').classList.add('active'); };
+    const addT = () => { const v=document.getElementById('tIn').value.trim(); if(!v)return; st.t.unshift({id:Date.now(),txt:v,p:document.getElementById('tPri').value.toLowerCase(),d:false}); document.getElementById('tIn').value=''; save(); };
+    const togT = id => { const x=st.t.find(i=>i.id===id); if(x)x.d=!x.d; save(); };
+    const delT = (id,e) => { e.stopPropagation(); st.t=st.t.filter(i=>i.id!==id); save(); };
+    const addN = () => { const b=document.getElementById('nBody').value.trim(); if(!b)return; st.n.unshift({id:Date.now(),t:document.getElementById('nTitle').value.trim()||'Заметка',b}); document.getElementById('nTitle').value=''; document.getElementById('nBody').value=''; save(); };
+    const delN = id => { st.n=st.n.filter(i=>i.id!==id); save(); };
+    const addX = () => { const t=document.getElementById('xTitle').value.trim(), a=parseFloat(document.getElementById('xAmt').value); if(!t||isNaN(a)||a<=0)return; st.x.unshift({id:Date.now(),t,a,tp:document.getElementById('xType').value,c:document.getElementById('xCat').value.toLowerCase()}); document.getElementById('xTitle').value=''; document.getElementById('xAmt').value=''; save(); };
+    const delX = id => { st.x=st.x.filter(i=>i.id!==id); save(); };
+    function draw() {
+      const dn=st.t.filter(i=>i.d).length, tot=st.t.length;
+      document.getElementById('hFrac').textContent=dn+'/'+tot;
+      document.getElementById('hBar').style.width=(tot?Math.round(dn/tot*100):0)+'%';
+      document.getElementById('tLeft').textContent=tot-dn;
+      const rT=i=>`<div class="row" onclick="togT(${i.id})"><div class="sq ${i.d?'sage':''}">${i.d?'✓':'•'}</div><div class="r-body"><div class="r-title ${i.d?'done':''}">${i.txt}</div><div class="r-sub">${i.p}</div></div><button class="del" onclick="delT(${i.id},event)">×</button></div>`;
+      document.getElementById('hList').innerHTML=st.t.slice(0,4).map(rT).join('');
+      document.getElementById('tList').innerHTML=st.t.map(rT).join('');
+      document.getElementById('pNotes').textContent=st.n.length; document.getElementById('nCnt').textContent=st.n.length;
+      document.getElementById('nList').innerHTML=st.n.map((i,idx)=>`<div class="row"><div class="sq ${idx===0?'light':''}">N${st.n.length-idx}</div><div class="r-body"><div class="r-title">${i.t}</div><div class="r-sub">${i.b}</div></div><button class="del" onclick="delN(${i.id})">×</button></div>`).join('');
+      let inc=0,exp=0; st.x.forEach(i=>i.tp==='income'?inc+=i.a:exp+=i.a); const bal=inc-exp;
+      document.getElementById('pBal').textContent=bal.toLocaleString('ru-RU')+' ₽';
+      document.getElementById('fBal').textContent=bal.toLocaleString('ru-RU');
+      document.getElementById('fSub').textContent=`Доходы +${inc.toLocaleString('ru-RU')} ₽ • Расходы −${exp.toLocaleString('ru-RU')} ₽`;
+      document.getElementById('xList').innerHTML=st.x.map(i=>`<div class="row"><div class="sq ${i.tp==='income'?'light':''}">${i.tp==='income'?'+':'−'}</div><div class="r-body"><div class="r-title">${i.t}</div><div class="r-sub">${i.c}</div></div><div style="font-weight:600;color:${i.tp==='income'?'var(--accent)':'var(--text)'}">${i.tp==='income'?'+':'−'}${i.a.toLocaleString('ru-RU')} ₽</div><button class="del" onclick="delX(${i.id})">×</button></div>`).join('');
+    }
+    draw();
+  </script>
+</body>
+</html>
