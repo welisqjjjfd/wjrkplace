@@ -7,137 +7,214 @@
   <script src="https://telegram.org"></script>
   <style>
     :root {
-      --bg: #0D0E0E; --surface: #171A18; --accent: #A9C2AD;
-      --text: #F4F6F4; --muted: #7C857E; --divider: rgba(255,255,255,0.08);
+      --bg: #0B0912; --card: #151221; --card-2: #1E1930; --purple: #A66CFF;
+      --purple-light: #C69EFF; --text: #F6F4FA; --muted: #8E87A3;
+      --border: rgba(255, 255, 255, 0.08); --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; }
-    body { background: var(--bg); color: var(--text); min-height: 100vh; padding: 18px 20px 100px; }
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif; }
+    body { background: radial-gradient(circle at 50% -10%, rgba(166, 108, 255, 0.28) 0%, rgba(11, 9, 18, 0) 48%), var(--bg); color: var(--text); min-height: 100vh; padding: 18px 18px 105px; overflow-x: hidden; }
     .splash { position: fixed; inset: 0; background: var(--bg); z-index: 9999; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; animation: hideSplash 0.45s ease 0.85s forwards; }
     @keyframes hideSplash { to { opacity: 0; visibility: hidden; } }
-    .splash-logo { display: flex; align-items: center; gap: 6px; font-size: 32px; font-weight: 700; letter-spacing: 0.24em; }
-    .splash-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 16px rgba(169,194,173,0.7); }
-    .splash-sub { margin-top: 10px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
-    .kicker { font-size: 11px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
-    .dot { width: 4px; height: 4px; border-radius: 50%; background: var(--accent); }
-    .hero { margin-bottom: 24px; }
-    .hero-row { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
-    .hero-num { font-size: 54px; font-weight: 700; letter-spacing: -0.04em; line-height: 1; }
-    .hero-unit { font-size: 22px; font-weight: 600; }
-    .hero-sub { font-size: 15px; color: var(--muted); }
-    .bar-bg { width: 100%; height: 3px; background: var(--divider); border-radius: 99px; margin-top: 14px; overflow: hidden; }
-    .bar-fill { height: 100%; background: var(--accent); transition: width 0.4s ease; }
-    .pills { display: flex; gap: 8px; margin-bottom: 20px; overflow-x: auto; }
-    .pill { background: var(--surface); border: 1px solid var(--divider); padding: 8px 14px; border-radius: 99px; font-size: 13px; white-space: nowrap; cursor: pointer; }
-    .pill span { color: var(--accent); font-weight: 600; margin-left: 4px; }
-    .list { margin-top: 6px; margin-bottom: 20px; }
-    .row { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 1px solid var(--divider); cursor: pointer; }
-    .row:last-child { border-bottom: none; }
-    .sq { width: 46px; height: 46px; border-radius: 14px; background: #1A1D1B; border: 1px solid var(--divider); display: flex; align-items: center; justify-content: center; flex-shrink: 0; font-size: 13px; font-weight: 700; }
-    .sq.light { background: #F4F6F4; color: #0D0E0E; border: none; }
-    .sq.sage { background: var(--accent); color: #0D0E0E; border: none; }
-    .r-body { flex: 1; min-width: 0; }
-    .r-title { font-size: 16px; font-weight: 600; margin-bottom: 2px; word-break: break-word; }
-    .r-title.done { text-decoration: line-through; color: var(--muted); }
-    .r-sub { font-size: 13px; color: var(--muted); }
-    .del { background: none; border: none; color: var(--muted); font-size: 20px; padding: 4px 6px; cursor: pointer; }
-    .box { display: flex; gap: 8px; margin-bottom: 12px; }
-    input, select { width: 100%; background: var(--surface); border: 1px solid var(--divider); color: var(--text); padding: 12px 14px; border-radius: 14px; font-size: 15px; outline: none; }
-    .btn { background: #F4F6F4; color: #0D0E0E; border: none; border-radius: 14px; padding: 12px 18px; font-size: 15px; font-weight: 600; cursor: pointer; white-space: nowrap; }
-    .btn-sage { background: var(--accent); width: 100%; margin-top: 8px; }
-    .sec { display: none; }
-    .sec.active { display: block; }
-    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: rgba(13,14,14,0.95); border-top: 1px solid var(--divider); display: flex; justify-content: space-around; padding: 10px 6px 14px; z-index: 100; }
-    .nav-btn { display: flex; flex-direction: column; align-items: center; gap: 4px; color: var(--muted); font-size: 11px; cursor: pointer; padding: 4px 8px; }
-    .nav-btn.active { color: var(--text); }
-    .nav-btn.active svg { stroke: var(--accent); }
-    .nav-btn svg { width: 20px; height: 20px; stroke-width: 1.9; }
-  </style>
-</head>
-<body>
-  <div class="splash"><div class="splash-logo">PING<div class="splash-dot"></div></div><div class="splash-sub">Меньше хаоса • Больше ясности</div></div>
-  <div id="sec-home" class="sec active">
-    <div class="kicker"><span>PING</span><span class="dot"></span><span>TODAY</span></div>
-    <div class="hero">
-      <div class="hero-row"><div class="hero-num" id="hFrac">3/5</div><div class="hero-unit">задач</div></div>
-      <div class="hero-sub">Good evening. Твой день под контролем</div>
-      <div class="bar-bg"><div class="bar-fill" id="hBar" style="width:60%"></div></div>
-    </div>
-    <div class="pills">
-      <div class="pill" onclick="go('notes')">Заметки <span id="pNotes">2</span></div>
-      <div class="pill" onclick="go('finance')">Баланс <span id="pBal">43 360 ₽</span></div>
-      <div class="pill" onclick="go('together')">Together <span>Beta</span></div>
-    </div>
-    <div class="kicker"><span>ТВОЙ ФОКУС СЕГОДНЯ</span></div>
-    <div class="list" id="hList"></div>
-  </div>
+    .splash-badge { width: 54px; height: 54px; border-radius: 50%; background: var(--purple); color: #fff; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 16px; box-shadow: 0 0 32px rgba(166, 108, 255, 0.65); margin-bottom: 14px; animation: orbFloat 2.4s ease-in-out infinite; }
+    .splash-title { font-size: 24px; font-weight: 700; letter-spacing: 0.16em; }
+    .splash-sub { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    @keyframes orbFloat { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-5px) scale(1.04); } }
+
+    .hero-pill-btn, .action-tile, .chip, .item, .btn-purple, .d-btn, .d-center, .chk, .del, .date-chip {
+      transition: transform 0.35s var(--spring), background-color 0.2s ease, box-shadow 0.25s ease, border-color 0.2s ease;
+      will-change: transform;
+    }
+    .hero-pill-btn:active, .btn-purple:active { transform: scale(0.91); box-shadow: 0 0 24px rgba(166, 108, 255, 0.65); }
+    .action-tile:active { transform: scale(0.94) translateY(2px); border-color: rgba(166, 108, 255, 0.45); background: var(--card-2); }
+    .action-tile:active .tile-arrow { transform: translate(3px, -3px); color: var(--purple-light); }
+    .chip:active, .date-chip:active { transform: scale(0.9); }
+    .item:active { transform: scale(0.975); background: var(--card-2); }
+    .chk:active { transform: scale(0.8); }
+    .del:active { transform: scale(0.75) rotate(90deg); color: #ff7b93; }
+
+    .top-title { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 16px; display: flex; justify-content: space-between; align-items: center; }
+    .top-title span { color: var(--purple-light); }
+    .hero-banner { background: linear-gradient(125deg, #241542 0%, #5828A8 58%, #9D5CFF 125%); border-radius: 24px; padding: 20px; margin-bottom: 14px; position: relative; overflow: hidden; border: 1px solid rgba(166, 108, 255, 0.35); }
+    .hero-banner h2 { font-size: 20px; font-weight: 700; margin-bottom: 6px; color: #fff; }
+    .hero-banner p { font-size: 13px; color: rgba(255,255,255,0.84); max-width: 72%; margin-bottom: 16px; line-height: 1.35; }
+    .hero-pill-btn { background: #F6F4FA; color: #0B0912; border: none; padding: 9px 16px; border-radius: 99px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; }
+    .hero-orb { position: absolute; right: 16px; top: 50%; margin-top: -32px; width: 64px; height: 64px; border-radius: 50%; background: radial-gradient(circle at 30% 30%, #E0C7FF, #7C3AED); color: #fff; font-weight: 800; font-size: 15px; display: flex; align-items: center; justify-content: center; box-shadow: 0 0 28px rgba(166, 108, 255, 0.75); animation: orbFloat 3s ease-in-out infinite; }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 22px; padding: 16px 18px; margin-bottom: 14px; }
+    .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .card-head h3 { font-size: 16px; font-weight: 600; }
+    .date-chip { background: var(--card-2); color: var(--muted); font-size: 11px; padding: 5px 10px; border-radius: 99px; }
+    .prog-row { display: flex; align-items: center; gap: 12px; }
+    .prog-track { flex: 1; height: 12px; background: #211B33; border-radius: 99px; padding: 2px; overflow: hidden; }
+    .prog-fill { height: 100%; background: linear-gradient(90deg, #652EC7, var(--purple-light)); border-radius: 99px; transition: width 0.55s var(--spring); box-shadow: 0 0 12px rgba(166, 108, 255, 0.5); }
+    .prog-pct { font-size: 18px; font-weight: 700; color: var(--text); }
+
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .action-tile { background: var(--card); border: 1px solid var(--border); border-radius: 20px; padding: 14px; cursor: pointer; }
+    .tile-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .tile-ico { width: 34px; height: 34px; border-radius: 50%; background: var(--card-2); color: var(--text); display: flex; align-items: center; justify-content: center; font-size: 15px; }
+    .tile-ico.purple { background: var(--purple); color: #fff; font-weight: 700; }
+    .tile-arrow { color: var(--muted); font-size: 14px; transition: transform 0.25s var(--spring), color 0.2s; }
+    .tile-title { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+    .tile-sub { font-size: 11px; color: var(--muted); line-height: 1.3; }
+
+    .chips { display: flex; gap: 8px; overflow-x: auto; margin-bottom: 14px; padding-bottom: 2px; }
+    .chip { background: var(--card); border: 1px solid var(--border); color: var(--muted); padding: 8px 14px; border-radius: 99px; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer; }
+    .chip.purple-active { background: var(--purple); color: #fff; border-color: var(--purple); }
+
+    .chart-bars { display: flex; justify-content: space-between; align-items: flex-end; height: 115px; padding-top: 22px; gap: 10px; }
+    .bar-col { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .bar-pill { width: 100%; max-width: 42px; height: 74px; background: #191526; border-radius: 99px; padding: 3px; display: flex; align-items: flex-end; position: relative; border: 1px solid var(--border); }
+    .bar-inner { width: 100%; border-radius: 99px; background: linear-gradient(180deg, var(--purple-light), #4B238A); transition: height 0.55s var(--spring); }
+    .bar-tag { position: absolute; top: -20px; left: 50%; transform: translateX(-50%); font-size: 10px; color: var(--muted); background: var(--card-2); padding: 2px 6px; border-radius: 8px; }
+    .bar-col.today .bar-tag { background: var(--purple); color: #fff; font-weight: 700; }
+    .bar-day { font-size: 11px; color: var(--muted); }
+
+    .item { background: var(--card); border: 1px solid var(--border); border-radius: 18px; padding: 13px 15px; margin-bottom: 9px; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .chk { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--purple); display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; color: #fff; }
+    .chk.done { background: var(--purple); animation: checkPop 0.35s var(--spring); }
+    @keyframes checkPop { 0% { transform: scale(0.65); } 60% { transform: scale(1.22); } 100% { transform: scale(1); } }
+    .it-body { flex: 1; min-width: 0; }
+    .it-title { font-size: 15px; font-weight: 600; word-break: break-word; }
+    .it-title.done { text-decoration: line-through; color: var(--muted); }
+    .it-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+    .badge { font-size: 11px; padding: 4px 9px; border-radius: 99px; background: rgba(166, 108, 255, 0.16); color: var(--purple-light); font-weight: 600; }
+    .del { background: none; border: none; color: var(--muted); font-size: 18px; padding: 4px; cursor: pointer; }
+
+    .in-row { display: flex; gap: 8px; margin-bottom: 12px; }
+    input, select { width: 100%; background: var(--card); border: 1px solid var(--border); color: var(--text); padding: 12px 14px; border-radius: 16px; font-size: 14px; outline: none; transition: border-color 0.2s, transform 0.25s var(--spring); }
+    input:focus { border-color: var(--purple); transform: translateY(-1px); }
+    .btn-purple { background: var(--purple); color: #fff; border: none; border-radius: 99px; padding: 12px 18px; font-size: 14px; font-weight: 700; cursor: pointer; white-space: nowrap; }
+    .btn-full { width: 100%; margin-top: 6px; }
+
+    .dock { position: fixed; bottom: 14px; left: 16px; right: 16px; background: rgba(21, 18, 33, 0.92); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid var(--border); border-radius: 99px; display: flex; justify-content: space-around; align-items: center; padding: 8px 10px; z-index: 100; }
+    .d-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--muted); font-size: 10px; font-weight: 600; cursor: pointer; padding: 4px 8px; }
+    .d-btn:active { transform: scale(0.84) translateY(2px); }
+    .d-btn.active { color: var(--purple-light); transform: translateY(-2px); }
+    .d-btn.active svg { transform: scale(1.14); transition: transform 0.35s var(--spring); }
+    .d-btn svg { width: 20px; height: 20px; stroke-width: 1.9; }
   <div id="sec-tasks" class="sec">
-    <div class="kicker"><span>PING</span><span class="dot"></span><span>TASKS</span></div>
-    <div class="hero"><div class="hero-row"><div class="hero-num" id="tLeft">2</div><div class="hero-unit">осталось</div></div><div class="hero-sub">Меньше хаоса — больше ясности</div></div>
-    <div class="box"><input id="tIn" placeholder="Новая задача..." /><select id="tPri" style="width:115px"><option>Важно</option><option selected>Сегодня</option><option>Позже</option></select><button class="btn" onclick="addT()">+</button></div>
-    <div class="list" id="tList"></div>
-  </div>
-  <div id="sec-finance" class="sec">
-    <div class="kicker"><span>PING</span><span class="dot"></span><span>FINANCE</span></div>
-    <div class="hero"><div class="hero-row"><div class="hero-num" style="font-size:44px" id="fBal">43 360</div><div class="hero-unit">₽</div></div><div class="hero-sub" id="fSub">Доходы +45 000 ₽ • Расходы −1 640 ₽</div></div>
-    <div class="box"><input id="xTitle" placeholder="Операция..." /><input id="xAmt" type="number" placeholder="Сумма" style="width:115px" /></div>
-    <div class="box"><select id="xType"><option value="expense">− Расход</option><option value="income">+ Доход</option></select><select id="xCat"><option>Еда</option><option>Транспорт</option><option>Покупки</option><option>Доход</option><option>Другое</option></select><button class="btn" onclick="addX()">Добавить</button></div>
-    <div class="list" id="xList"></div>
-  </div>
-  <div id="sec-notes" class="sec">
-    <div class="kicker"><span>PING</span><span class="dot"></span><span>NOTES</span></div>
-    <div class="hero"><div class="hero-row"><div class="hero-num" id="nCnt">2</div><div class="hero-unit">заметки</div></div><div class="hero-sub">Быстрые записи и списки</div></div>
-    <div class="box"><input id="nTitle" placeholder="Заголовок..." /></div>
-    <div class="box"><input id="nBody" placeholder="Текст заметки..." /><button class="btn" onclick="addN()">+</button></div>
-    <div class="list" id="nList"></div>
-  </div>
-  <div id="sec-together" class="sec">
-    <div class="kicker"><span>СОВМЕСТНОЕ ПРОСТРАНСТВО</span><span class="dot"></span><span>PING</span></div>
-    <div class="hero"><div class="hero-row"><div class="hero-num">1+1</div><div class="hero-unit">вместе</div></div><div class="hero-sub">Общие списки и разделение трат:</div></div>
-    <div class="list">
-      <div class="row"><div class="sq light">PING</div><div class="r-body"><div class="r-title">общие задачи</div><div class="r-sub">синхронизация в реальном времени</div></div></div>
-      <div class="row"><div class="sq">₽</div><div class="r-body"><div class="r-title">разделение расходов</div><div class="r-sub">прозрачный учёт без таблиц</div></div></div>
+    <div class="top-title"><div>Tasks</div><div class="chips" style="margin:0;"><div class="chip purple-active">My Tasks</div><div class="chip" onclick="go('together')">Together</div></div></div>
+    <div class="card">
+      <div class="card-head"><div><h3>Today's Focus</h3><div style="font-size:12px; color:var(--muted);">Продуктивность недели</div></div><div style="font-size:24px; font-weight:700;" id="focusPct">78%</div></div>
+      <div class="chart-bars">
+        <div class="bar-col"><div class="bar-pill"><span class="bar-tag">+10%</span><div class="bar-inner" style="height:48%"></div></div><span class="bar-day">Пн</span></div>
+        <div class="bar-col"><div class="bar-pill"><span class="bar-tag">-5%</span><div class="bar-inner" style="height:35%"></div></div><span class="bar-day">Вт</span></div>
+        <div class="bar-col"><div class="bar-pill"><span class="bar-tag">+8%</span><div class="bar-inner" style="height:56%"></div></div><span class="bar-day">Ср</span></div>
+        <div class="bar-col today"><div class="bar-pill"><span class="bar-tag" id="todayBarTag">78%</span><div class="bar-inner" id="todayBarFill" style="height:78%"></div></div><span class="bar-day">Чт</span></div>
+        <div class="bar-col"><div class="bar-pill"><span class="bar-tag">+5%</span><div class="bar-inner" style="height:42%"></div></div><span class="bar-day">Пт</span></div>
+      </div>
+      <button class="btn-purple btn-full" style="margin-top:14px;" onclick="buzz('light');document.getElementById('tIn').focus()">✦ Добавить фокус-задачу</button>
     </div>
-    <button class="btn btn-sage" onclick="alert('Ссылка-приглашение скопирована!')">Пригласить по ссылке</button>
+    <div class="in-row">
+      <input id="tIn" placeholder="Новая задача..." />
+      <select id="tPri" style="width:110px;"><option>Важно</option><option selected>Сегодня</option><option>Позже</option></select>
+      <button class="btn-purple" onclick="addT()">+</button>
+    </div>
+    <div id="tList"></div>
   </div>
-  <nav class="nav">
-    <div class="nav-btn active" data-t="home" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg><span>Home</span></div>
-    <div class="nav-btn" data-t="tasks" onclick="go('tasks')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Tasks</span></div>
-    <div class="nav-btn" data-t="finance" onclick="go('finance')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span>Finance</span></div>
-    <div class="nav-btn" data-t="notes" onclick="go('notes')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>Notes</span></div>
-    <div class="nav-btn" data-t="together" onclick="go('together')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg><span>Together</span></div>
+
+  <div id="sec-finance" class="sec">
+    <div class="top-title"><div>Finance <span>Hub</span></div></div>
+    <div class="hero-banner">
+      <h2>Баланс: <span id="fBal">43 360 ₽</span></h2>
+      <p id="fSub">Доходы +45 000 ₽ • Расходы −1 640 ₽</p>
+      <button class="hero-pill-btn" onclick="buzz('light');document.getElementById('xTitle').focus()">+ Новая операция</button>
+    </div>
+    <div class="in-row"><input id="xTitle" placeholder="Кофе, такси, зарплата..." /><input id="xAmt" type="number" placeholder="Сумма" style="width:115px;" /></div>
+    <div class="in-row">
+      <select id="xType"><option value="expense">− Расход</option><option value="income">+ Доход</option></select>
+      <select id="xCat"><option>Еда</option><option>Транспорт</option><option>Покупки</option><option>Доход</option><option>Другое</option></select>
+      <button class="btn-purple" onclick="addX()">Записать</button>
+    </div>
+    <div id="xList"></div>
+  </div>
+
+  <div id="sec-notes" class="sec">
+    <div class="top-title"><div>Quick <span>Notes</span></div></div>
+    <div class="in-row"><input id="nTitle" placeholder="Заголовок заметки..." /></div>
+    <div class="in-row"><input id="nBody" placeholder="Идея, мысль или список покупок..." /><button class="btn-purple" onclick="addN()">+</button></div>
+    <div id="nList"></div>
+  </div>
+
+  <div id="sec-together" class="sec">
+    <div class="top-title"><div>Together <span>Space</span></div></div>
+    <div class="hero-banner">
+      <h2>Совместный доступ</h2>
+      <p>Общие задачи, списки покупок и разделение расходов с друзьями по одной ссылке</p>
+      <button class="hero-pill-btn" onclick="buzz('success');alert('Ссылка-приглашение в PING скопирована!')">✦ Пригласить друга</button>
+    </div>
+    <div class="item"><div class="chk done">✓</div><div class="it-body"><div class="it-title">Общий список продуктов</div><div class="it-sub">Синхронизация в реальном времени</div></div><span class="badge">Shared</span></div>
+    <div class="item"><div class="chk"></div><div class="it-body"><div class="it-title">Разделение бюджета поездки</div><div class="it-sub">Прозрачный учёт без таблиц</div></div><span class="badge">50 / 50</span></div>
+  </div>
+  <div class="modal-bg" id="quickModal" onclick="if(event.target===this)closeQuick()">
+    <div class="modal-card">
+      <div class="card-head"><h3>Quick Capture</h3><span style="color:var(--muted); cursor:pointer; padding:4px;" onclick="closeQuick()">✕</span></div>
+      <div class="grid-2" style="margin-bottom:0;">
+        <div class="action-tile" onclick="closeQuick();go('tasks');setTimeout(()=>document.getElementById('tIn').focus(),120)"><div class="tile-top"><div class="tile-ico purple">✓</div><div class="tile-arrow">↗</div></div><div class="tile-title">Новая задача</div><div class="tile-sub">Добавить в план дня</div></div>
+        <div class="action-tile" onclick="closeQuick();go('finance');setTimeout(()=>document.getElementById('xTitle').focus(),120)"><div class="tile-top"><div class="tile-ico">₽</div><div class="tile-arrow">↗</div></div><div class="tile-title">Записать трату</div><div class="tile-sub">Контроль расходов</div></div>
+        <div class="action-tile" onclick="closeQuick();go('notes');setTimeout(()=>document.getElementById('nTitle').focus(),120)"><div class="tile-top"><div class="tile-ico">✎</div><div class="tile-arrow">↗</div></div><div class="tile-title">Быстрая заметка</div><div class="tile-sub">Сохранить идею</div></div>
+        <div class="action-tile" onclick="closeQuick();go('together')"><div class="tile-top"><div class="tile-ico">∞</div><div class="tile-arrow">↗</div></div><div class="tile-title">Together</div><div class="tile-sub">Общее пространство</div></div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="dock">
+    <div class="d-btn active" data-t="home" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg><span>Home</span></div>
+    <div class="d-btn" data-t="tasks" onclick="go('tasks')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Tasks</span></div>
+    <button class="d-center" id="centerBtn" onclick="openQuick()">✦</button>
+    <div class="d-btn" data-t="finance" onclick="go('finance')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg><span>Finance</span></div>
+    <div class="d-btn" data-t="notes" onclick="go('notes')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg><span>Notes</span></div>
   </nav>
+
   <script>
     const tg = window.Telegram && window.Telegram.WebApp;
-    try { if (tg) { tg.ready(); tg.expand(); tg.setHeaderColor('#0D0E0E'); tg.setBackgroundColor('#0D0E0E'); } } catch(e) {}
-    let st = JSON.parse(localStorage.getItem('ping_v4') || 'null') || {
-      t: [{id:1,txt:'Finish important tasks',p:'важно',d:true},{id:2,txt:'Track your spending',p:'сегодня',d:true},{id:3,txt:'Собрать MVP в Telegram',p:'сегодня',d:true},{id:4,txt:'Купить продукты',p:'сегодня',d:false},{id:5,txt:'Почитать книгу',p:'позже',d:false}],
-      n: [{id:1,t:'Концепция PING',b:'меньше хаоса — больше ясности'},{id:2,t:'Покупки',b:'авокадо, кофе, масло'}],
-      x: [{id:1,t:'Поступление',a:45000,tp:'income',c:'доход'},{id:2,t:'Кофе',a:650,tp:'expense',c:'еда'},{id:3,t:'Подписки',a:990,tp:'expense',c:'покупки'}]
+    try { if (tg) { tg.ready(); tg.expand(); tg.setHeaderColor('#0B0912'); tg.setBackgroundColor('#0B0912'); } } catch(e) {}
+    function buzz(type) {
+      try {
+        if (!tg || !tg.HapticFeedback) return;
+        if (type === 'select') tg.HapticFeedback.selectionChanged();
+        else if (type === 'success') tg.HapticFeedback.notificationOccurred('success');
+        else tg.HapticFeedback.impactOccurred('light');
+      } catch(e) {}
+    }
+    document.getElementById('dateChip').textContent = new Date().toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' });
+    let st = JSON.parse(localStorage.getItem('ping_purple_v1') || 'null') || {
+      t: [{id:1,txt:'Finish important tasks',p:'Важно',d:true},{id:2,txt:'Track your spending',p:'Сегодня',d:true},{id:3,txt:'Собрать дизайн PING',p:'Сегодня',d:true},{id:4,txt:'Купить продукты на вечер',p:'Сегодня',d:false},{id:5,txt:'Почитать 30 минут',p:'Позже',d:false}],
+      n: [{id:1,t:'Концепция PING',b:'Меньше хаоса — больше ясности'},{id:2,t:'Список покупок',b:'Авокадо, кофе, оливковое масло'}],
+      x: [{id:1,t:'Поступление',a:45000,tp:'income',c:'Доход'},{id:2,t:'Кофе и завтрак',a:650,tp:'expense',c:'Еда'},{id:3,t:'Подписки',a:990,tp:'expense',c:'Покупки'}]
     };
-    const save = () => { localStorage.setItem('ping_v4', JSON.stringify(st)); draw(); };
-    const go = id => { document.querySelectorAll('.sec').forEach(e=>e.classList.remove('active')); document.querySelectorAll('.nav-btn').forEach(e=>e.classList.remove('active')); document.getElementById('sec-'+id).classList.add('active'); document.querySelector('.nav-btn[data-t="'+id+'"]').classList.add('active'); };
-    const addT = () => { const v=document.getElementById('tIn').value.trim(); if(!v)return; st.t.unshift({id:Date.now(),txt:v,p:document.getElementById('tPri').value.toLowerCase(),d:false}); document.getElementById('tIn').value=''; save(); };
-    const togT = id => { const x=st.t.find(i=>i.id===id); if(x)x.d=!x.d; save(); };
-    const delT = (id,e) => { e.stopPropagation(); st.t=st.t.filter(i=>i.id!==id); save(); };
-    const addN = () => { const b=document.getElementById('nBody').value.trim(); if(!b)return; st.n.unshift({id:Date.now(),t:document.getElementById('nTitle').value.trim()||'Заметка',b}); document.getElementById('nTitle').value=''; document.getElementById('nBody').value=''; save(); };
-    const delN = id => { st.n=st.n.filter(i=>i.id!==id); save(); };
-    const addX = () => { const t=document.getElementById('xTitle').value.trim(), a=parseFloat(document.getElementById('xAmt').value); if(!t||isNaN(a)||a<=0)return; st.x.unshift({id:Date.now(),t,a,tp:document.getElementById('xType').value,c:document.getElementById('xCat').value.toLowerCase()}); document.getElementById('xTitle').value=''; document.getElementById('xAmt').value=''; save(); };
-    const delX = id => { st.x=st.x.filter(i=>i.id!==id); save(); };
+    const save = () => { localStorage.setItem('ping_purple_v1', JSON.stringify(st)); draw(); };
+    const go = id => { buzz('select'); document.querySelectorAll('.sec').forEach(e=>e.classList.remove('active')); document.querySelectorAll('.d-btn').forEach(e=>e.classList.remove('active')); document.getElementById('sec-'+id).classList.add('active'); const b=document.querySelector('.d-btn[data-t="'+id+'"]'); if(b)b.classList.add('active'); };
+    const openQuick = () => { buzz('light'); document.getElementById('quickModal').classList.add('open'); document.getElementById('centerBtn').classList.add('rotated'); };
+    const closeQuick = () => { buzz('select'); document.getElementById('quickModal').classList.remove('open'); document.getElementById('centerBtn').classList.remove('rotated'); };
+    const addT = () => { const v=document.getElementById('tIn').value.trim(); if(!v)return; buzz('success'); st.t.unshift({id:Date.now(),txt:v,p:document.getElementById('tPri').value,d:false}); document.getElementById('tIn').value=''; save(); };
+    const togT = id => { buzz('light'); const x=st.t.find(i=>i.id===id); if(x)x.d=!x.d; save(); };
+    const delT = (id,e) => { e.stopPropagation(); buzz('light'); st.t=st.t.filter(i=>i.id!==id); save(); };
+    const addN = () => { const b=document.getElementById('nBody').value.trim(); if(!b)return; buzz('success'); st.n.unshift({id:Date.now(),t:document.getElementById('nTitle').value.trim()||'Заметка',b}); document.getElementById('nTitle').value=''; document.getElementById('nBody').value=''; save(); };
+    const delN = id => { buzz('light'); st.n=st.n.filter(i=>i.id!==id); save(); };
+    const addX = () => { const t=document.getElementById('xTitle').value.trim(), a=parseFloat(document.getElementById('xAmt').value); if(!t||isNaN(a)||a<=0)return; buzz('success'); st.x.unshift({id:Date.now(),t,a,tp:document.getElementById('xType').value,c:document.getElementById('xCat').value}); document.getElementById('xTitle').value=''; document.getElementById('xAmt').value=''; save(); };
+    const delX = id => { buzz('light'); st.x=st.x.filter(i=>i.id!==id); save(); };
     function draw() {
-      const dn=st.t.filter(i=>i.d).length, tot=st.t.length;
-      document.getElementById('hFrac').textContent=dn+'/'+tot;
-      document.getElementById('hBar').style.width=(tot?Math.round(dn/tot*100):0)+'%';
-      document.getElementById('tLeft').textContent=tot-dn;
-      const rT=i=>`<div class="row" onclick="togT(${i.id})"><div class="sq ${i.d?'sage':''}">${i.d?'✓':'•'}</div><div class="r-body"><div class="r-title ${i.d?'done':''}">${i.txt}</div><div class="r-sub">${i.p}</div></div><button class="del" onclick="delT(${i.id},event)">×</button></div>`;
-      document.getElementById('hList').innerHTML=st.t.slice(0,4).map(rT).join('');
+      const dn=st.t.filter(i=>i.d).length, tot=st.t.length, pct=tot?Math.round(dn/tot*100):0, left=tot-dn;
+      document.getElementById('taskRatioChip').textContent=`${dn}/${tot} Tasks`;
+      document.getElementById('homeBar').style.width=pct+'%';
+      document.getElementById('homePct').textContent=pct+'%';
+      document.getElementById('focusPct').textContent=pct+'%';
+      document.getElementById('todayBarTag').textContent=pct+'%';
+      document.getElementById('todayBarFill').style.height=Math.max(pct,15)+'%';
+      document.getElementById('bannerSub').textContent=`У тебя ${left} активные задачи в фокусе и порядок в делах`;
+      document.getElementById('tileTaskSub').textContent=`Осталось ${left} задач`;
+      document.getElementById('tileNoteSub').textContent=`${st.n.length} быстрые записи`;
+      const rT=i=>`<div class="item" onclick="togT(${i.id})"><div class="chk ${i.d?'done':''}">${i.d?'✓':''}</div><div class="it-body"><div class="it-title ${i.d?'done':''}">${i.txt}</div><div class="it-sub">${i.p}</div></div><span class="badge">${i.p}</span><button class="del" onclick="delT(${i.id},event)">×</button></div>`;
+      document.getElementById('homeTaskList').innerHTML=st.t.slice(0,3).map(rT).join('');
       document.getElementById('tList').innerHTML=st.t.map(rT).join('');
-      document.getElementById('pNotes').textContent=st.n.length; document.getElementById('nCnt').textContent=st.n.length;
-      document.getElementById('nList').innerHTML=st.n.map((i,idx)=>`<div class="row"><div class="sq ${idx===0?'light':''}">N${st.n.length-idx}</div><div class="r-body"><div class="r-title">${i.t}</div><div class="r-sub">${i.b}</div></div><button class="del" onclick="delN(${i.id})">×</button></div>`).join('');
+      document.getElementById('nList').innerHTML=st.n.map(i=>`<div class="item"><div class="chk done">✎</div><div class="it-body"><div class="it-title">${i.t}</div><div class="it-sub">${i.b}</div></div><button class="del" onclick="delN(${i.id})">×</button></div>`).join('');
       let inc=0,exp=0; st.x.forEach(i=>i.tp==='income'?inc+=i.a:exp+=i.a); const bal=inc-exp;
-      document.getElementById('pBal').textContent=bal.toLocaleString('ru-RU')+' ₽';
-      document.getElementById('fBal').textContent=bal.toLocaleString('ru-RU');
+      document.getElementById('tileFinSub').textContent=`Баланс ${bal.toLocaleString('ru-RU')} ₽`;
+      document.getElementById('fBal').textContent=bal.toLocaleString('ru-RU')+' ₽';
       document.getElementById('fSub').textContent=`Доходы +${inc.toLocaleString('ru-RU')} ₽ • Расходы −${exp.toLocaleString('ru-RU')} ₽`;
-      document.getElementById('xList').innerHTML=st.x.map(i=>`<div class="row"><div class="sq ${i.tp==='income'?'light':''}">${i.tp==='income'?'+':'−'}</div><div class="r-body"><div class="r-title">${i.t}</div><div class="r-sub">${i.c}</div></div><div style="font-weight:600;color:${i.tp==='income'?'var(--accent)':'var(--text)'}">${i.tp==='income'?'+':'−'}${i.a.toLocaleString('ru-RU')} ₽</div><button class="del" onclick="delX(${i.id})">×</button></div>`).join('');
+      document.getElementById('xList').innerHTML=st.x.map(i=>`<div class="item"><div class="chk ${i.tp==='income'?'done':''}">${i.tp==='income'?'+':'−'}</div><div class="it-body"><div class="it-title">${i.t}</div><div class="it-sub">${i.c}</div></div><div style="font-weight:700;color:${i.tp==='income'?'var(--purple-light)':'var(--text)'}">${i.tp==='income'?'+':'−'}${i.a.toLocaleString('ru-RU')} ₽</div><button class="del" onclick="delX(${i.id})">×</button></div>`).join('');
     }
     draw();
   </script>
