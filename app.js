@@ -19,7 +19,7 @@ function updTimer() { const m = String(Math.floor(secLeft/60)).padStart(2,'0'), 
 function toggleTimer() { buzz(); if (tInt) { clearInterval(tInt); tInt = null; document.getElementById('tBtn').textContent = '▶ Старт'; } else { document.getElementById('tBtn').textContent = '⏸ Пауза'; tInt = setInterval(() => { if (secLeft > 0) { secLeft--; updTimer(); } else { clearInterval(tInt); tInt = null; st.bonus = (st.bonus || 0) + 25; save(); alert('Фокус-сессия завершена! +25 pts'); } }, 1000); } }
 function resetTimer() { buzz(); clearInterval(tInt); tInt = null; secLeft = 1500; updTimer(); document.getElementById('tBtn').textContent = '▶ Старт'; }
 
-let st = JSON.parse(localStorage.getItem('ping_clean_v2') || 'null') || {
+let st = JSON.parse(localStorage.getItem('ping_clean_v3') || 'null') || {
   streak: 3, pulse: 'mid', bonus: 0, days:,
   t: [{id:1,txt:'Finish important tasks',p:'Важно',d:true},{id:2,txt:'Track your spending',p:'Сегодня',d:true},{id:3,txt:'Собрать монохромный PING',p:'Сегодня',d:true},{id:4,txt:'Купить продукты на вечер',p:'Сегодня',d:false},{id:5,txt:'Почитать 30 минут',p:'Позже',d:false}],
   n: [{id:1,t:'Концепция PING',b:'Меньше хаоса — больше ясности'},{id:2,t:'Список покупок',b:'Авокадо, кофе, оливковое масло'}],
@@ -29,7 +29,7 @@ let st = JSON.parse(localStorage.getItem('ping_clean_v2') || 'null') || {
 const todayIdx = (new Date().getDay() + 6) % 7;
 function markDay() { if (!st.days[todayIdx]) { st.days[todayIdx] = 1; st.streak = (st.streak || 1) + 1; } }
 function setPulse(p) { buzz(); st.pulse = p; save(); }
-const save = () => { localStorage.setItem('ping_clean_v2', JSON.stringify(st)); draw(); };
+const save = () => { localStorage.setItem('ping_clean_v3', JSON.stringify(st)); draw(); };
 
 const order = ['home', 'tasks', 'finance', 'notes', 'together'];
 let cur = 'home';
