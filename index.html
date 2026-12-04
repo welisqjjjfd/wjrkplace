@@ -3,165 +3,79 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>PING — Less Chaos. More Clarity.</title>
+  <title>PING</title>
   <script src="https://telegram.org"></script>
-  <style>
-    :root {
-      --bg: #09090B; --card: #121215; --card-2: #1A1A1F; --white: #FAFAFA;
-      --silver: #A1A1AA; --muted: #71717A; --border: rgba(255, 255, 255, 0.09);
-      --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Inter', sans-serif; }
-    body {
-      background-color: var(--bg);
-      background-image:
-        radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.09) 0%, transparent 55%),
-        linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
-      background-size: 100% 100%, 28px 28px, 28px 28px;
-      color: var(--white); min-height: 100vh; padding: 18px 18px 108px; overflow-x: hidden;
-    }
-    .splash {
-      position: fixed; inset: 0; background: var(--bg); z-index: 999;
-      display: flex; flex-direction: column; align-items: center; justify-content: center;
-      padding: 28px; text-align: center; pointer-events: none;
-      animation: hideS 0.5s ease 1.6s forwards;
-    }
-    @keyframes hideS { to { opacity: 0; visibility: hidden; display: none; } }
-    .spark-big { width: 44px; height: 44px; fill: var(--white); filter: drop-shadow(0 0 22px rgba(255,255,255,0.5)); animation: spinPulse 1s var(--spring); margin-bottom: 14px; }
-    @keyframes spinPulse { 0% { transform: scale(0.5) rotate(-45deg); opacity: 0; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
-    .splash-quote { margin-top: 18px; max-width: 290px; font-size: 15px; font-weight: 500; color: var(--white); line-height: 1.45; }
-    .splash-author { margin-top: 8px; font-size: 11px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; }
-
-    .w-btn, .g-btn, .bento, .item, .d-btn, .d-mid, .chk, .del, .pulse-btn { transition: transform 0.35s var(--spring), background 0.2s, border-color 0.2s; will-change: transform; }
-    .w-btn:active, .g-btn:active, .pulse-btn:active { transform: scale(0.91); }
-    .bento:active { transform: scale(0.95) translateY(2px); border-color: rgba(255,255,255,0.28); }
-    .item:active { transform: scale(0.975); background: var(--card-2); }
-    .chk:active { transform: scale(0.78); }
-    .del:active { transform: scale(0.75) rotate(90deg); }
-
-    .nav-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
-    .logo-pill { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; letter-spacing: 0.08em; }
-    .top-badges { display: flex; gap: 6px; align-items: center; }
-    .status-pill { background: var(--card); border: 1px solid var(--border); padding: 5px 10px; border-radius: 99px; font-size: 11px; color: var(--silver); font-weight: 600; }
-    .streak-pill { background: var(--white); color: #09090B; padding: 5px 10px; border-radius: 99px; font-size: 11px; font-weight: 800; box-shadow: 0 0 14px rgba(255,255,255,0.25); }
-    .hero { position: relative; margin-bottom: 16px; padding: 4px 0; }
-    .hero h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 8px; max-width: 84%; }
-    .hero h1 span { color: var(--muted); }
-    .daily-quote-bar { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 10px 13px; margin-bottom: 14px; font-size: 12px; color: var(--silver); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
-    .hero-btns { display: flex; gap: 8px; flex-wrap: wrap; }
-    .w-btn { background: var(--white); color: #09090B; border: none; padding: 10px 15px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 20px rgba(255,255,255,0.14); }
-    .g-btn { background: var(--card); color: var(--white); border: 1px solid var(--border); padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
-    .stars-decor { position: absolute; right: 0; top: 6px; pointer-events: none; opacity: 0.9; }
-
-    .bento-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
-    .bento { background: linear-gradient(160deg, #16161A 0%, #0E0E11 100%); border: 1px solid var(--border); border-radius: 20px; padding: 14px; position: relative; overflow: hidden; cursor: pointer; }
-    .bento.pro-white { background: linear-gradient(165deg, #FFFFFF 0%, #E4E4E7 100%); color: #09090B; border: none; box-shadow: 0 10px 30px rgba(255, 255, 255, 0.12); }
-    .bento.pro-white .b-sub { color: #52525B; }
-    .bento.pro-white .b-badge { background: #09090B; color: #FAFAFA; }
-    .b-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
-    .b-badge { background: var(--card-2); border: 1px solid var(--border); color: var(--silver); font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 99px; text-transform: uppercase; letter-spacing: 0.06em; }
-    .b-val { font-size: 25px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 4px; }
-    .b-sub { font-size: 11px; color: var(--muted); }
-
-    .habit-card { background: linear-gradient(145deg, #16161B 0%, #0D0D10 100%); border: 1px solid var(--border); border-radius: 20px; padding: 14px 16px; margin-bottom: 12px; }
-    .week-dots { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
-    .day-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 6px 0; text-align: center; font-size: 10px; font-weight: 700; color: var(--muted); }
-    .day-box.active { background: var(--white); color: #09090B; border-color: var(--white); box-shadow: 0 0 12px rgba(255,255,255,0.25); }
-    .pulse-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
-    .pulse-btn { background: var(--card-2); border: 1px solid var(--border); color: var(--silver); padding: 8px 6px; border-radius: 11px; font-size: 12px; font-weight: 600; cursor: pointer; text-align: center; }
-    .pulse-btn.selected { background: var(--white); color: #09090B; border-color: var(--white); font-weight: 700; }
-
-    .focus-card { background: linear-gradient(145deg, #17171C 0%, #0D0D10 100%); border: 1px solid var(--border); border-radius: 20px; padding: 14px 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
-    .timer-num { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
-    .sec-head { display: flex; justify-content: space-between; align-items: center; margin: 12px 0 8px; }
-    .sec-head h3 { font-size: 15px; font-weight: 600; color: var(--white); }
-    .item { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; cursor: pointer; }
-    .item.highlight { border-color: var(--white); box-shadow: 0 0 20px rgba(255,255,255,0.14); }
-    .chk { width: 21px; height: 21px; border-radius: 6px; border: 1.5px solid var(--silver); display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; color: #09090B; font-weight: 800; }
-    .chk.dn { background: var(--white); border-color: var(--white); }
-    .ib { flex: 1; min-width: 0; }
-    .it { font-size: 14px; font-weight: 600; word-break: break-word; }
-    .it.dn { text-decoration: line-through; color: var(--muted); }
-    .is { font-size: 11px; color: var(--muted); margin-top: 2px; }
-    .tag { font-size: 10px; padding: 3px 8px; border-radius: 6px; background: var(--card-2); border: 1px solid var(--border); color: var(--silver); font-weight: 600; }
-    .del { background: none; border: none; color: var(--muted); font-size: 18px; padding: 4px; cursor: pointer; }
-    .row { display: flex; gap: 8px; margin-bottom: 10px; }
-    input, select { width: 100%; background: var(--card); border: 1px solid var(--border); color: var(--white); padding: 12px 14px; border-radius: 12px; font-size: 14px; outline: none; }
-    input:focus { border-color: var(--white); }
-    .dock { position: fixed; bottom: 14px; left: 16px; right: 16px; background: rgba(18, 18, 21, 0.92); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border: 1px solid var(--border); border-radius: 99px; display: flex; justify-content: space-around; align-items: center; padding: 8px 10px; z-index: 100; }
-    .d-btn { display: flex; flex-direction: column; align-items: center; gap: 3px; color: var(--muted); font-size: 10px; font-weight: 600; cursor: pointer; padding: 4px 8px; }
-    .d-btn:active { transform: scale(0.84) translateY(2px); }
-    .d-btn.act { color: var(--white); transform: translateY(-2px); }
-    .d-btn svg { width: 19px; height: 19px; stroke-width: 1.9; }
-    .d-mid { width: 44px; height: 44px; border-radius: 50%; background: var(--white); color: #09090B; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; box-shadow: 0 0 20px rgba(255,255,255,0.28); cursor: pointer; border: none; }
-    .d-mid:active { transform: scale(0.82) rotate(90deg); }
-
-    .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.78); backdrop-filter: blur(6px); z-index: 200; display: none; align-items: flex-end; padding: 16px; }
-    .modal.open { display: flex; animation: fadeOverlay 0.22s ease; }
-    .m-card { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 18px; width: 100%; animation: sheetUp 0.4s var(--spring); }
-    @keyframes fadeOverlay { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes sheetUp { from { transform: translateY(50px) scale(0.95); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
-
-    .sec { display: none; }
-    .sec.act.slide-right { display: block; animation: slideFromRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    .sec.act.slide-left { display: block; animation: slideFromLeft 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
-    @keyframes slideFromRight { 0% { opacity: 0; transform: translateX(26px) scale(0.97); filter: blur(6px); } 100% { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); } }
-    @keyframes slideFromLeft { 0% { opacity: 0; transform: translateX(-26px) scale(0.97); filter: blur(6px); } 100% { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); } }
-    .sec.act .bento-grid, .sec.act .habit-card, .sec.act .focus-card, .sec.act .bento, .sec.act .row { animation: cardCascade 0.42s var(--spring) 0.05s both; }
-    .sec.act .item { animation: cardCascade 0.45s var(--spring) 0.1s both; }
-    @keyframes cardCascade { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
-  </style>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
   <div class="splash">
-    <svg class="spark-big" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
-    <div style="font-size:20px;font-weight:700;letter-spacing:0.22em;">PING</div>
-    <div class="splash-quote" id="splashQuote">«Делай — и всё будет»</div>
-    <div class="splash-author">LESS CHAOS • MORE CLARITY</div>
+    <svg class="spark" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
+    <div style="font-size:20px;font-weight:700;letter-spacing:0.2em;">PING</div>
+    <div id="sQuote" style="margin-top:14px;max-width:280px;font-size:14px;line-height:1.4;">«Делай — и всё будет»</div>
   </div>
 
-  <div id="sec-home" class="sec act slide-right">
+  <div id="sec-home" class="sec act sr">
     <div class="nav-top">
-      <div class="logo-pill"><svg width="17" height="17" viewBox="0 0 24 24" fill="#FAFAFA"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg><span>PING</span></div>
-      <div class="top-badges"><span class="streak-pill" id="streakBadge">⚡ 3 DAYS</span><span class="status-pill" id="rankBadge">Focused</span></div>
+      <div class="logo">✦ PING</div>
+      <div style="display:flex;gap:6px;"><span class="streak" id="sBadge">⚡ 3 DAYS</span><span class="pill" id="rBadge">Focused</span></div>
     </div>
     <div class="hero">
-      <svg class="stars-decor" width="68" height="68" viewBox="0 0 80 80" fill="none"><path d="M48 6L52.5 23.5L70 28L52.5 32.5L48 50L43.5 32.5L26 28L43.5 23.5L48 6Z" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/></svg>
       <h1>Boost your <span>daily clarity.</span></h1>
-      <div class="daily-quote-bar"><span id="homeQuoteText">«Делай — и всё будет»</span><span style="cursor:pointer;color:var(--white);font-weight:700;padding:2px 6px;" onclick="nextQuote()">↻</span></div>
-      <div class="hero-btns"><button class="w-btn" onclick="openQ()">Quick Action ↗</button><button class="g-btn" onclick="pickRandom()">🎲 Что сделать?</button></div>
+      <div class="q-bar"><span id="hQuote">«Делай — и всё будет»</span><span style="cursor:pointer;font-weight:700;" onclick="nextQuote()">↻</span></div>
+      <div class="btns"><button class="w-btn" onclick="openQ()">Quick Action ↗</button><button class="g-btn" onclick="pickRandom()">🎲 Что сделать?</button></div>
     </div>
-    <div class="bento-grid">
-      <div class="bento pro-white" onclick="go('tasks')"><div class="b-top"><span class="b-badge">Clarity Score</span><span>↗</span></div><div class="b-val" id="clarityVal">60 pts</div><div class="b-sub" id="rChip">3 из 5 задач готово</div></div>
-      <div class="bento" onclick="go('finance')"><div class="b-top"><span class="b-badge">Balance</span><span style="color:var(--muted)">↗</span></div><div class="b-val" id="fSubT">43 360 ₽</div><div class="b-sub">Контроль бюджета</div></div>
+    <div class="grid">
+      <div class="bento pro" onclick="go('tasks')"><div class="b-top"><span class="b-tag">Clarity</span><span>↗</span></div><div class="b-val" id="cVal">60 pts</div><div class="b-sub" id="rChip">3 из 5 задач</div></div>
+      <div class="bento" onclick="go('finance')"><div class="b-top"><span class="b-tag">Balance</span><span>↗</span></div><div class="b-val" id="fSubT">43 360 ₽</div><div class="b-sub">Контроль бюджета</div></div>
     </div>
-    <div class="habit-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:12px;font-weight:600;color:var(--white);">Ритм недели & Энергия дня</span><span style="font-size:11px;color:var(--muted);" id="pulseHint">В потоке</span></div>
-      <div class="week-dots" id="weekGrid"></div>
-      <div class="pulse-row">
-        <div class="pulse-btn" data-p="low" onclick="setPulse('low')">🔋 Спокойно</div>
-        <div class="pulse-btn" data-p="mid" onclick="setPulse('mid')">⚖️ В потоке</div>
-        <div class="pulse-btn" data-p="max" onclick="setPulse('max')">⚡ Максимум</div>
-      </div>
+    <div class="box">
+      <div style="display:flex;justify-content:space-between;"><span style="font-size:12px;font-weight:600;">Ритм недели</span><span style="font-size:11px;color:var(--mut);" id="pHint">Отличный темп</span></div>
+      <div class="w-dots" id="wGrid"></div>
+      <div class="p-row"><div class="p-btn" data-p="low" onclick="setPulse('low')">🔋 Спокойно</div><div class="p-btn" data-p="mid" onclick="setPulse('mid')">⚖️ В потоке</div><div class="p-btn" data-p="max" onclick="setPulse('max')">⚡ Максимум</div></div>
     </div>
-    <div class="focus-card">
-      <div><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:2px;">Deep Focus Session</div><div class="timer-num" id="timerVal">25:00</div></div>
-      <div style="display:flex;gap:8px;"><button class="w-btn" id="timerBtn" onclick="toggleTimer()">▶ Старт</button><button class="g-btn" onclick="resetTimer()">↺</button></div>
+    <div class="f-card">
+      <div><div style="font-size:10px;color:var(--mut);letter-spacing:0.08em;">DEEP FOCUS</div><div class="t-num" id="tVal">25:00</div></div>
+      <div style="display:flex;gap:8px;"><button class="w-btn" id="tBtn" onclick="toggleTimer()">▶ Старт</button><button class="g-btn" onclick="resetTimer()">↺</button></div>
     </div>
-    <div class="sec-head"><h3>Today's Tasks</h3><span style="font-size:12px;color:var(--silver);cursor:pointer" onclick="go('tasks')">Все задачи →</span></div>
+    <div class="s-head"><h3>Today's Tasks</h3><span style="font-size:12px;color:var(--sil);cursor:pointer;" onclick="go('tasks')">Все →</span></div>
     <div id="hList"></div>
   </div>
-      const rT=i=>`<div class="item ${hlId===i.id?'highlight':''}" onclick="togT(${i.id})"><div class="chk ${i.d?'dn':''}">${i.d?'✓':''}</div><div class="ib"><div class="it ${i.d?'dn':''}">${i.txt}</div><div class="is">${i.p}</div></div><span class="tag">${i.p}</span><button class="del" onclick="delT(${i.id},event)">×</button></div>`;
-      document.getElementById('hList').innerHTML=st.t.slice(0,3).map(rT).join(''); document.getElementById('tList').innerHTML=st.t.map(rT).join('');
-      document.getElementById('nList').innerHTML=st.n.map(i=>`<div class="item"><div class="chk dn">✎</div><div class="ib"><div class="it">${i.t}</div><div class="is">${i.b}</div></div><button class="del" onclick="delN(${i.id})">×</button></div>`).join('');
-      let inc=0,exp=0; st.x.forEach(i=>i.tp==='income'?inc+=i.a:exp+=i.a); const bal=inc-exp;
-      document.getElementById('fSubT').textContent=bal.toLocaleString('ru-RU')+' ₽'; document.getElementById('fBal').textContent=bal.toLocaleString('ru-RU')+' ₽';
-      document.getElementById('fSub').textContent=`Доходы +${inc.toLocaleString('ru-RU')} ₽ • Расходы −${exp.toLocaleString('ru-RU')} ₽`;
-      document.getElementById('xList').innerHTML=st.x.map(i=>`<div class="item"><div class="chk ${i.tp==='income'?'dn':''}">${i.tp==='income'?'+':'−'}</div><div class="ib"><div class="it">${i.t}</div><div class="is">${i.c}</div></div><div style="font-weight:700;color:${i.tp==='income'?'#FAFAFA':'#A1A1AA'}">${i.tp==='income'?'+':'−'}${i.a.toLocaleString('ru-RU')} ₽</div><button class="del" onclick="delX(${i.id})">×</button></div>`).join('');
-    }
-    draw();
-  </script>
+
+  <div id="sec-tasks" class="sec">
+    <div class="nav-top"><div class="logo">TASKS</div><span class="pill" id="tLeft">Осталось 2</span></div>
+    <div class="row"><input id="tIn" placeholder="Новая задача..." /><select id="tPri" style="width:110px;"><option>Важно</option><option selected>Сегодня</option><option>Позже</option></select><button class="w-btn" onclick="addT()">+</button></div>
+    <div id="tList"></div>
+  </div>
+
+  <div id="sec-finance" class="sec">
+    <div class="nav-top"><div class="logo">FINANCE</div><span class="pill">RUB ₽</span></div>
+    <div class="bento pro" style="margin-bottom:12px;"><div class="b-top"><span class="b-tag">Balance</span><span>₽</span></div><div class="b-val" style="font-size:30px;" id="fBal">43 360 ₽</div><div class="b-sub" id="fSub">Доходы +45 000 ₽ • Расходы −1 640 ₽</div></div>
+    <div class="row"><input id="xT" placeholder="Кофе, такси..." /><input id="xA" type="number" placeholder="Сумма" style="width:110px;" /></div>
+    <div class="row"><select id="xTp"><option value="expense">− Расход</option><option value="income">+ Доход</option></select><select id="xC"><option>Еда</option><option>Транспорт</option><option>Покупки</option><option>Доход</option><option>Другое</option></select><button class="w-btn" onclick="addX()">+</button></div>
+    <div id="xList"></div>
+  </div>
+
+  <div id="sec-notes" class="sec">
+    <div class="nav-top"><div class="logo">NOTES</div><span class="pill" id="nCnt">2 записи</span></div>
+    <div class="row"><input id="nT" placeholder="Заголовок..." /></div>
+    <div class="row"><input id="nB" placeholder="Текст заметки..." /><button class="w-btn" onclick="addN()">+</button></div>
+    <div id="nList"></div>
+  </div>
+
+  <div id="sec-together" class="sec">
+    <div class="nav-top"><div class="logo">TOGETHER</div><span class="pill">Shared</span></div>
+    <div class="bento pro" style="margin-bottom:12px;"><div class="b-top"><span class="b-tag">Pro Space</span><span>1+1</span></div><div class="b-val" style="font-size:20px;">Совместный доступ</div><div class="b-sub" style="margin-bottom:10px;">Общие списки и разделение трат с друзьями</div><button class="g-btn" style="background:#09090B;color:#fff;width:100%;" onclick="alert('Ссылка скопирована!')">Скопировать ссылку ↗</button></div>
+  </div>
+
+  <div class="modal" id="qMod" onclick="if(event.target===this)closeQ()"><div class="m-card"><div class="s-head" style="margin-top:0;"><h3>Quick Capture</h3><span style="cursor:pointer;" onclick="closeQ()">✕</span></div><div class="grid" style="margin:0;"><div class="bento pro" onclick="closeQ();go('tasks')"><b>Задача ↗</b></div><div class="bento" onclick="closeQ();go('finance')"><b>Финансы ↗</b></div><div class="bento" onclick="closeQ();go('notes')"><b>Заметка ↗</b></div><div class="bento" onclick="closeQ();go('together')"><b>Together ↗</b></div></div></div></div>
+
+  <nav class="dock">
+    <div class="d-btn act" data-t="home" onclick="go('home')"><span>⌂</span><span>Home</span></div>
+    <div class="d-btn" data-t="tasks" onclick="go('tasks')"><span>✓</span><span>Tasks</span></div>
+    <button class="d-mid" onclick="openQ()">✦</button>
+    <div class="d-btn" data-t="finance" onclick="go('finance')"><span>₽</span><span>Finance</span></div>
+    <div class="d-btn" data-t="notes" onclick="go('notes')"><span>✎</span><span>Notes</span></div>
+  </nav>
+  <script src="app.js"></script>
 </body>
 </html>
-
