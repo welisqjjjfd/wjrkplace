@@ -20,7 +20,7 @@ function toggleTimer() { buzz(); if (tInt) { clearInterval(tInt); tInt = null; d
 function resetTimer() { buzz(); clearInterval(tInt); tInt = null; secLeft = 1500; updTimer(); document.getElementById('tBtn').textContent = '▶ Старт'; }
 
 let st = JSON.parse(localStorage.getItem('ping_clean_v3') || 'null') || {
-  streak: 3, pulse: 'mid', bonus: 0, days:,
+  streak: 3, pulse: 'mid', bonus: 0, days: new Array(7).fill(0),
   t: [{id:1,txt:'Finish important tasks',p:'Важно',d:true},{id:2,txt:'Track your spending',p:'Сегодня',d:true},{id:3,txt:'Собрать монохромный PING',p:'Сегодня',d:true},{id:4,txt:'Купить продукты на вечер',p:'Сегодня',d:false},{id:5,txt:'Почитать 30 минут',p:'Позже',d:false}],
   n: [{id:1,t:'Концепция PING',b:'Меньше хаоса — больше ясности'},{id:2,t:'Список покупок',b:'Авокадо, кофе, оливковое масло'}],
   x: [{id:1,t:'Поступление',a:45000,tp:'income',c:'Доход'},{id:2,t:'Кофе и завтрак',a:650,tp:'expense',c:'Еда'},{id:3,t:'Подписки',a:990,tp:'expense',c:'Покупки'}]
