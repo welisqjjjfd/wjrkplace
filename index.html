@@ -26,87 +26,92 @@
       background-size: 100% 100%, 28px 28px, 28px 28px;
       color: var(--white);
       min-height: 100vh;
-      padding: 18px 18px 105px;
+      padding: 18px 18px 108px;
       overflow-x: hidden;
     }
 
-    /* Заставка со звездой */
-    .splash { position: fixed; inset: 0; background: var(--bg); z-index: 999; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; animation: hideS 0.45s ease 0.85s forwards; }
+    /* Заставка с философской цитатой при входе */
+    .splash {
+      position: fixed; inset: 0; background: var(--bg); z-index: 999;
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      padding: 28px; text-align: center; pointer-events: none;
+      animation: hideS 0.55s ease 1.9s forwards;
+    }
     @keyframes hideS { to { opacity: 0; visibility: hidden; } }
-    .spark-big { width: 46px; height: 46px; fill: var(--white); filter: drop-shadow(0 0 20px rgba(255,255,255,0.45)); animation: spinPulse 1.2s var(--spring); margin-bottom: 14px; }
+    .spark-big { width: 44px; height: 44px; fill: var(--white); filter: drop-shadow(0 0 22px rgba(255,255,255,0.5)); animation: spinPulse 1s var(--spring); margin-bottom: 14px; }
     @keyframes spinPulse { 0% { transform: scale(0.5) rotate(-45deg); opacity: 0; } 100% { transform: scale(1) rotate(0deg); opacity: 1; } }
+    .splash-quote {
+      margin-top: 18px; max-width: 290px; font-size: 15px; font-weight: 500;
+      color: var(--white); line-height: 1.45; letter-spacing: -0.01em;
+      animation: quoteFade 0.7s ease 0.25s both;
+    }
+    .splash-author { margin-top: 8px; font-size: 11px; color: var(--muted); letter-spacing: 0.12em; text-transform: uppercase; animation: quoteFade 0.7s ease 0.4s both; }
+    @keyframes quoteFade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 
-    /* Пружинная анимация всех кнопок и карточек */
-    .w-btn, .g-btn, .bento, .item, .d-btn, .d-mid, .chk, .del, .chip {
+    /* Пружинная анимация кнопок и карточек */
+    .w-btn, .g-btn, .bento, .item, .d-btn, .d-mid, .chk, .del, .pulse-btn {
       transition: transform 0.35s var(--spring), background 0.2s, border-color 0.2s, box-shadow 0.2s;
       will-change: transform;
     }
-    .w-btn:active, .g-btn:active { transform: scale(0.92); }
+    .w-btn:active, .g-btn:active, .pulse-btn:active { transform: scale(0.91); }
     .bento:active { transform: scale(0.95) translateY(2px); border-color: rgba(255,255,255,0.28); }
     .item:active { transform: scale(0.975); background: var(--card-2); }
     .chk:active { transform: scale(0.78); }
     .del:active { transform: scale(0.75) rotate(90deg); }
 
-    /* Верхняя шапка */
-    .nav-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+    /* Шапка со Streak */
+    .nav-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
     .logo-pill { display: flex; align-items: center; gap: 8px; font-weight: 700; font-size: 16px; letter-spacing: 0.08em; }
-    .status-pill { background: var(--card); border: 1px solid var(--border); padding: 5px 11px; border-radius: 99px; font-size: 11px; color: var(--silver); display: flex; align-items: center; gap: 6px; }
-    .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--white); box-shadow: 0 0 8px #fff; animation: blink 1.8s infinite; }
-    @keyframes blink { 0%,100%{opacity:1;} 50%{opacity:0.3;} }
-
-    /* Hero секция с 4-конечными звёздами как на скриншоте */
-    .hero { position: relative; margin-bottom: 18px; padding: 6px 0; }
-    .hero-tag { display: inline-flex; align-items: center; gap: 6px; background: var(--card); border: 1px solid var(--border); padding: 5px 12px; border-radius: 99px; font-size: 11px; color: var(--silver); margin-bottom: 12px; }
-    .hero h1 { font-size: 32px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 10px; max-width: 82%; }
+    .top-badges { display: flex; gap: 6px; align-items: center; }
+    .status-pill { background: var(--card); border: 1px solid var(--border); padding: 5px 10px; border-radius: 99px; font-size: 11px; color: var(--silver); display: flex; align-items: center; gap: 5px; font-weight: 600; }
+    .streak-pill { background: var(--white); color: #09090B; padding: 5px 10px; border-radius: 99px; font-size: 11px; font-weight: 800; box-shadow: 0 0 14px rgba(255,255,255,0.25); }
+    /* Hero и Bento сетка */
+    .hero { position: relative; margin-bottom: 16px; padding: 4px 0; }
+    .hero h1 { font-size: 30px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.08; margin-bottom: 8px; max-width: 84%; }
     .hero h1 span { color: var(--muted); }
-    .hero p { font-size: 13px; color: var(--silver); max-width: 80%; margin-bottom: 16px; line-height: 1.4; }
+    .daily-quote-bar {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 10px 13px; margin-bottom: 14px; font-size: 12px; color: var(--silver);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
     .hero-btns { display: flex; gap: 8px; flex-wrap: wrap; }
-    .w-btn { background: var(--white); color: #09090B; border: none; padding: 10px 16px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 20px rgba(255,255,255,0.16); }
-    .g-btn { background: var(--card); color: var(--white); border: 1px solid var(--border); padding: 10px 15px; border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
-    .stars-decor { position: absolute; right: 2px; top: 18px; pointer-events: none; opacity: 0.9; }
+    .w-btn { background: var(--white); color: #09090B; border: none; padding: 10px 15px; border-radius: 12px; font-size: 13px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 4px 20px rgba(255,255,255,0.14); }
+    .g-btn { background: var(--card); color: var(--white); border: 1px solid var(--border); padding: 10px 14px; border-radius: 12px; font-size: 13px; font-weight: 600; cursor: pointer; }
+    .stars-decor { position: absolute; right: 0; top: 6px; pointer-events: none; opacity: 0.9; }
 
-    /* Bento сетка */
-    .bento-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .bento-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
     .bento {
       background: linear-gradient(160deg, #16161A 0%, #0E0E11 100%);
-      border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 15px;
-      position: relative;
-      overflow: hidden;
-      cursor: pointer;
+      border: 1px solid var(--border); border-radius: 20px; padding: 14px;
+      position: relative; overflow: hidden; cursor: pointer;
     }
-    /* Контрастная белая карточка как тариф Pro на референсе */
     .bento.pro-white {
       background: linear-gradient(165deg, #FFFFFF 0%, #E4E4E7 100%);
-      color: #09090B;
-      border: none;
-      box-shadow: 0 10px 30px rgba(255, 255, 255, 0.12);
+      color: #09090B; border: none; box-shadow: 0 10px 30px rgba(255, 255, 255, 0.12);
     }
     .bento.pro-white .b-sub { color: #52525B; }
     .bento.pro-white .b-badge { background: #09090B; color: #FAFAFA; }
-    .b-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+    .b-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .b-badge { background: var(--card-2); border: 1px solid var(--border); color: var(--silver); font-size: 10px; font-weight: 600; padding: 3px 8px; border-radius: 99px; text-transform: uppercase; letter-spacing: 0.06em; }
-    .b-val { font-size: 26px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 4px; }
-    .b-sub { font-size: 12px; color: var(--muted); }
+    .b-val { font-size: 25px; font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 4px; }
+    .b-sub { font-size: 11px; color: var(--muted); }
 
-    /* Интерактивный Bento-блок: Фокус-таймер */
-    .focus-card {
-      background: linear-gradient(145deg, #17171C 0%, #0D0D10 100%);
-      border: 1px solid var(--border);
-      border-radius: 22px;
-      padding: 16px 18px;
-      margin-bottom: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .timer-num { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
-    /* Списки и элементы */
-    .sec-head { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 10px; }
+    /* Привычки, таймер и списки */
+    .habit-card { background: linear-gradient(145deg, #16161B 0%, #0D0D10 100%); border: 1px solid var(--border); border-radius: 20px; padding: 14px 16px; margin-bottom: 12px; }
+    .week-dots { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; margin-top: 10px; }
+    .day-box { background: var(--card-2); border: 1px solid var(--border); border-radius: 10px; padding: 6px 0; text-align: center; font-size: 10px; font-weight: 700; color: var(--muted); }
+    .day-box.active { background: var(--white); color: #09090B; border-color: var(--white); box-shadow: 0 0 12px rgba(255,255,255,0.25); }
+    .pulse-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 10px; }
+    .pulse-btn { background: var(--card-2); border: 1px solid var(--border); color: var(--silver); padding: 8px 6px; border-radius: 11px; font-size: 12px; font-weight: 600; cursor: pointer; text-align: center; }
+    .pulse-btn.selected { background: var(--white); color: #09090B; border-color: var(--white); font-weight: 700; }
+
+    .focus-card { background: linear-gradient(145deg, #17171C 0%, #0D0D10 100%); border: 1px solid var(--border); border-radius: 20px; padding: 14px 16px; margin-bottom: 14px; display: flex; justify-content: space-between; align-items: center; }
+    .timer-num { font-size: 28px; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.03em; }
+
+    .sec-head { display: flex; justify-content: space-between; align-items: center; margin: 12px 0 8px; }
     .sec-head h3 { font-size: 15px; font-weight: 600; color: var(--white); }
-    .item { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 13px 14px; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; cursor: pointer; }
-    .item.highlight { border-color: var(--white); box-shadow: 0 0 20px rgba(255,255,255,0.12); }
+    .item { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 12px 14px; margin-bottom: 8px; display: flex; align-items: center; gap: 12px; cursor: pointer; }
+    .item.highlight { border-color: var(--white); box-shadow: 0 0 20px rgba(255,255,255,0.14); }
     .chk { width: 21px; height: 21px; border-radius: 6px; border: 1.5px solid var(--silver); display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; color: #09090B; font-weight: 800; }
     .chk.dn { background: var(--white); border-color: var(--white); }
     .ib { flex: 1; min-width: 0; }
@@ -115,8 +120,7 @@
     .is { font-size: 11px; color: var(--muted); margin-top: 2px; }
     .tag { font-size: 10px; padding: 3px 8px; border-radius: 6px; background: var(--card-2); border: 1px solid var(--border); color: var(--silver); font-weight: 600; }
     .del { background: none; border: none; color: var(--muted); font-size: 18px; padding: 4px; cursor: pointer; }
-
-    /* Инпуты и модалка */
+    /* Инпуты, док и направленные анимации переключения окон */
     .row { display: flex; gap: 8px; margin-bottom: 10px; }
     input, select { width: 100%; background: var(--card); border: 1px solid var(--border); color: var(--white); padding: 12px 14px; border-radius: 12px; font-size: 14px; outline: none; }
     input:focus { border-color: var(--white); }
@@ -127,95 +131,80 @@
     .d-btn svg { width: 19px; height: 19px; stroke-width: 1.9; }
     .d-mid { width: 44px; height: 44px; border-radius: 50%; background: var(--white); color: #09090B; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; box-shadow: 0 0 20px rgba(255,255,255,0.28); cursor: pointer; border: none; }
     .d-mid:active { transform: scale(0.82) rotate(90deg); }
+
     .modal { position: fixed; inset: 0; background: rgba(0,0,0,0.78); backdrop-filter: blur(6px); z-index: 200; display: none; align-items: flex-end; padding: 16px; }
-    .modal.open { display: flex; }
-    .m-card { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 18px; width: 100%; }
+    .modal.open { display: flex; animation: fadeOverlay 0.22s ease; }
+    .m-card { background: var(--card); border: 1px solid var(--border); border-radius: 24px; padding: 18px; width: 100%; animation: sheetUp 0.4s var(--spring); }
+    @keyframes fadeOverlay { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes sheetUp { from { transform: translateY(50px) scale(0.95); opacity: 0; } to { transform: translateY(0) scale(1); opacity: 1; } }
+
     .sec { display: none; }
-    .sec.act { display: block; animation: pop 0.3s var(--spring); }
-    @keyframes pop { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .sec.act.slide-right { display: block; animation: slideFromRight 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .sec.act.slide-left { display: block; animation: slideFromLeft 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    @keyframes slideFromRight { 0% { opacity: 0; transform: translateX(26px) scale(0.97); filter: blur(6px); } 100% { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); } }
+    @keyframes slideFromLeft { 0% { opacity: 0; transform: translateX(-26px) scale(0.97); filter: blur(6px); } 100% { opacity: 1; transform: translateX(0) scale(1); filter: blur(0); } }
+    .sec.act .bento-grid, .sec.act .habit-card, .sec.act .focus-card, .sec.act .bento, .sec.act .row { animation: cardCascade 0.42s var(--spring) 0.05s both; }
+    .sec.act .item { animation: cardCascade 0.45s var(--spring) 0.1s both; }
+    @keyframes cardCascade { from { opacity: 0; transform: translateY(14px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
   </style>
 </head>
 <body>
   <div class="splash">
     <svg class="spark-big" viewBox="0 0 24 24"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
-    <div style="font-size:22px;font-weight:700;letter-spacing:0.2em;">PING</div>
-    <div style="font-size:11px;color:var(--muted);margin-top:6px;letter-spacing:0.1em;">LESS CHAOS • MORE CLARITY</div>
+    <div style="font-size:20px;font-weight:700;letter-spacing:0.22em;">PING</div>
+    <div class="splash-quote" id="splashQuote">«Делай — и всё будет. Маленький шаг сегодня сильнее идеального плана на завтра»</div>
+    <div class="splash-author">LESS CHAOS • MORE CLARITY</div>
   </div>
 
   <!-- 1. HOME -->
-  <div id="sec-home" class="sec act">
+  <div id="sec-home" class="sec act slide-right">
     <div class="nav-top">
-      <div class="logo-pill">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="#FAFAFA"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg>
-        <span>PING</span>
-      </div>
-      <div class="status-pill"><span class="live-dot"></span><span id="dChip">ONLINE</span></div>
+      <div class="logo-pill"><svg width="17" height="17" viewBox="0 0 24 24" fill="#FAFAFA"><path d="M12 1L14.8 9.2L23 12L14.8 14.8L12 23L9.2 14.8L1 12L9.2 9.2L12 1Z"/></svg><span>PING</span></div>
+      <div class="top-badges"><span class="streak-pill" id="streakBadge">⚡ 1 DAY</span><span class="status-pill" id="rankBadge">Focused</span></div>
     </div>
-
     <div class="hero">
-      <svg class="stars-decor" width="76" height="76" viewBox="0 0 80 80" fill="none">
+      <svg class="stars-decor" width="68" height="68" viewBox="0 0 80 80" fill="none">
         <path d="M48 6L52.5 23.5L70 28L52.5 32.5L48 50L43.5 32.5L26 28L43.5 23.5L48 6Z" stroke="rgba(255,255,255,0.45)" stroke-width="1.2"/>
         <path d="M22 44L24.5 53.5L34 56L24.5 58.5L22 68L19.5 58.5L10 56L19.5 53.5L22 44Z" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
       </svg>
-      <div class="hero-tag">✦ Personal Command Center</div>
       <h1>Boost your <span>daily clarity.</span></h1>
-      <p>Меньше хаоса — больше фокуса. Управляй задачами, финансами и идеями в одном окне.</p>
-      <div class="hero-btns">
-        <button class="w-btn" onclick="openQ()">Quick Action ↗</button>
-        <button class="g-btn" onclick="pickRandom()">🎲 Что сделать сейчас?</button>
-      </div>
+      <div class="daily-quote-bar"><span id="homeQuoteText">«Делай — и всё будет»</span><span style="cursor:pointer;color:var(--white);font-weight:700;" onclick="nextQuote()">↻</span></div>
+      <div class="hero-btns"><button class="w-btn" onclick="openQ()">Quick Action ↗</button><button class="g-btn" onclick="pickRandom()">🎲 Что сделать?</button></div>
     </div>
-
-    <!-- Bento Grid (с контрастной белой карточкой как на референсе) -->
     <div class="bento-grid">
-      <div class="bento pro-white" onclick="go('tasks')">
-        <div class="b-top"><span class="b-badge">Focus</span><span>↗</span></div>
-        <div class="b-val" id="hPct">60%</div>
-        <div class="b-sub" id="rChip">3 из 5 задач готово</div>
-      </div>
-      <div class="bento" onclick="go('finance')">
-        <div class="b-top"><span class="b-badge">Balance</span><span style="color:var(--muted)">↗</span></div>
-        <div class="b-val" id="fSubT">43 360 ₽</div>
-        <div class="b-sub">Контроль бюджета</div>
+      <div class="bento pro-white" onclick="go('tasks')"><div class="b-top"><span class="b-badge">Clarity Score</span><span>↗</span></div><div class="b-val" id="clarityVal">65</div><div class="b-sub" id="rChip">3 из 5 задач готово</div></div>
+      <div class="bento" onclick="go('finance')"><div class="b-top"><span class="b-badge">Balance</span><span style="color:var(--muted)">↗</span></div><div class="b-val" id="fSubT">43 360 ₽</div><div class="b-sub">Контроль бюджета</div></div>
+    </div>
+    <div class="habit-card">
+      <div style="display:flex;justify-content:space-between;align-items:center;"><span style="font-size:12px;font-weight:600;color:var(--white);">Ритм недели & Энергия дня</span><span style="font-size:11px;color:var(--muted);" id="pulseHint">Выбери настрой</span></div>
+      <div class="week-dots" id="weekGrid"></div>
+      <div class="pulse-row">
+        <div class="pulse-btn" data-p="low" onclick="setPulse('low')">🔋 Спокойно</div>
+        <div class="pulse-btn" data-p="mid" onclick="setPulse('mid')">⚖️ В потоке</div>
+        <div class="pulse-btn" data-p="max" onclick="setPulse('max')">⚡ Максимум</div>
       </div>
     </div>
-
-    <!-- Живой Фокус-таймер (анти-скука) -->
     <div class="focus-card">
-      <div>
-        <div style="font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:3px;">Deep Focus Session</div>
-        <div class="timer-num" id="timerVal">25:00</div>
-      </div>
-      <div style="display:flex;gap:8px;">
-        <button class="w-btn" id="timerBtn" onclick="toggleTimer()">▶ Старт</button>
-        <button class="g-btn" onclick="resetTimer()">↺</button>
-      </div>
+      <div><div style="font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:2px;">Deep Focus Session</div><div class="timer-num" id="timerVal">25:00</div></div>
+      <div style="display:flex;gap:8px;"><button class="w-btn" id="timerBtn" onclick="toggleTimer()">▶ Старт</button><button class="g-btn" onclick="resetTimer()">↺</button></div>
     </div>
-
     <div class="sec-head"><h3>Today's Tasks</h3><span style="font-size:12px;color:var(--silver);cursor:pointer" onclick="go('tasks')">Все задачи →</span></div>
     <div id="hList"></div>
   </div>
-  <!-- 2. TASKS -->
   <div id="sec-tasks" class="sec">
     <div class="nav-top"><div class="logo-pill"><span>TASKS</span></div><span class="status-pill" id="tLeftTag">Осталось 2</span></div>
     <div class="row"><input id="tIn" placeholder="Новая задача..." /><select id="tPri" style="width:110px"><option>Важно</option><option selected>Сегодня</option><option>Позже</option></select><button class="w-btn" onclick="addT()">+</button></div>
     <div id="tList"></div>
   </div>
 
-  <!-- 3. FINANCE -->
   <div id="sec-finance" class="sec">
     <div class="nav-top"><div class="logo-pill"><span>FINANCE</span></div><span class="status-pill">RUB ₽</span></div>
-    <div class="bento pro-white" style="margin-bottom:14px;">
-      <div class="b-top"><span class="b-badge">Total Balance</span><span>₽</span></div>
-      <div class="b-val" style="font-size:32px;" id="fBal">43 360 ₽</div>
-      <div class="b-sub" id="fSub">Доходы +45 000 ₽ • Расходы −1 640 ₽</div>
-    </div>
+    <div class="bento pro-white" style="margin-bottom:14px;"><div class="b-top"><span class="b-badge">Total Balance</span><span>₽</span></div><div class="b-val" style="font-size:32px;" id="fBal">43 360 ₽</div><div class="b-sub" id="fSub">Доходы +45 000 ₽ • Расходы −1 640 ₽</div></div>
     <div class="row"><input id="xT" placeholder="Кофе, такси, зарплата..." /><input id="xA" type="number" placeholder="Сумма" style="width:115px" /></div>
     <div class="row"><select id="xTp"><option value="expense">− Расход</option><option value="income">+ Доход</option></select><select id="xC"><option>Еда</option><option>Транспорт</option><option>Покупки</option><option>Доход</option><option>Другое</option></select><button class="w-btn" onclick="addX()">Записать</button></div>
     <div id="xList"></div>
   </div>
 
-  <!-- 4. NOTES & TOGETHER -->
   <div id="sec-notes" class="sec">
     <div class="nav-top"><div class="logo-pill"><span>NOTES</span></div><span class="status-pill" id="nCntTag">2 записи</span></div>
     <div class="row"><input id="nT" placeholder="Заголовок..." /></div>
@@ -234,7 +223,6 @@
     <div class="item"><div class="chk dn">✓</div><div class="ib"><div class="it">Общий список продуктов</div><div class="is">Синхронизация в реальном времени</div></div><span class="tag">Shared</span></div>
   </div>
 
-  <!-- Модалка быстрого создания -->
   <div class="modal" id="qMod" onclick="if(event.target===this)closeQ()"><div class="m-card">
     <div class="sec-head" style="margin-top:0"><h3>Quick Capture</h3><span style="color:var(--muted);cursor:pointer;padding:4px" onclick="closeQ()">✕</span></div>
     <div class="bento-grid" style="margin:0">
@@ -245,7 +233,6 @@
     </div>
   </div></div>
 
-  <!-- Нижний док -->
   <nav class="dock">
     <div class="d-btn act" data-t="home" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1V9.5z"/></svg><span>Home</span></div>
     <div class="d-btn" data-t="tasks" onclick="go('tasks')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg><span>Tasks</span></div>
@@ -258,28 +245,61 @@
     const tg = window.Telegram && window.Telegram.WebApp;
     try { if (tg) { tg.ready(); tg.expand(); tg.setHeaderColor('#09090B'); tg.setBackgroundColor('#09090B'); } } catch(e) {}
     const buzz = () => { try { if(tg&&tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light'); } catch(e){} };
-    document.getElementById('dChip').textContent = new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase();
+
+    const quotes = [
+      "«Делай — и всё будет. Маленький шаг сегодня сильнее идеального плана на завтра»",
+      "«Порядок снаружи начинается с ясности внутри»",
+      "«Не жди идеального момента — возьми обычный момент и сделай его сильным»",
+      "«Дисциплина — это выбор между тем, чего хочешь сейчас, и тем, чего хочешь больше всего»",
+      "«Фокус на одном главном действии побеждает суету десяти мелких»",
+      "«Всё большое складывается из простых ежедневных повторений»",
+      "«Меньше шума в голове — больше скорости в делах»"
+    ];
+    let qIdx = Math.floor(Math.random() * quotes.length);
+    document.getElementById('splashQuote').textContent = quotes[qIdx];
+    document.getElementById('homeQuoteText').textContent = quotes[qIdx];
+    function nextQuote() { buzz(); qIdx = (qIdx + 1) % quotes.length; document.getElementById('homeQuoteText').textContent = quotes[qIdx]; }
 
     let secLeft = 1500, tInt = null;
     function updTimer() { const m = String(Math.floor(secLeft/60)).padStart(2,'0'), s = String(secLeft%60).padStart(2,'0'); document.getElementById('timerVal').textContent = m+':'+s; }
-    function toggleTimer() { buzz(); if (tInt) { clearInterval(tInt); tInt = null; document.getElementById('timerBtn').textContent = '▶ Старт'; } else { document.getElementById('timerBtn').textContent = '⏸ Пауза'; tInt = setInterval(() => { if(secLeft>0){ secLeft--; updTimer(); } else { clearInterval(tInt); tInt=null; alert('Фокус-сессия завершена!'); } }, 1000); } }
+    function toggleTimer() { buzz(); if (tInt) { clearInterval(tInt); tInt = null; document.getElementById('timerBtn').textContent = '▶ Старт'; } else { document.getElementById('timerBtn').textContent = '⏸ Пауза'; tInt = setInterval(() => { if(secLeft>0){ secLeft--; updTimer(); } else { clearInterval(tInt); tInt=null; st.bonus = (st.bonus||0)+25; save(); alert('Фокус-сессия завершена! +25 к Clarity Score'); } }, 1000); } }
     function resetTimer() { buzz(); clearInterval(tInt); tInt = null; secLeft = 1500; updTimer(); document.getElementById('timerBtn').textContent = '▶ Старт'; }
 
-    let st = JSON.parse(localStorage.getItem('ping_mono_v1') || 'null') || {
+    let st = JSON.parse(localStorage.getItem('ping_mono_v3') || 'null') || {
+      streak: 3, pulse: 'mid', bonus: 0, activeDays:,
       t:[{id:1,txt:'Finish important tasks',p:'Важно',d:true},{id:2,txt:'Track your spending',p:'Сегодня',d:true},{id:3,txt:'Собрать монохромный PING',p:'Сегодня',d:true},{id:4,txt:'Купить продукты на вечер',p:'Сегодня',d:false},{id:5,txt:'Почитать 30 минут',p:'Позже',d:false}],
       n:[{id:1,t:'Концепция PING',b:'Меньше хаоса — больше ясности'},{id:2,t:'Список покупок',b:'Авокадо, кофе, оливковое масло'}],
       x:[{id:1,t:'Поступление',a:45000,tp:'income',c:'Доход'},{id:2,t:'Кофе и завтрак',a:650,tp:'expense',c:'Еда'},{id:3,t:'Подписки',a:990,tp:'expense',c:'Покупки'}]
     };
-    const save = () => { localStorage.setItem('ping_mono_v1', JSON.stringify(st)); draw(); };
-    const go = id => { buzz(); document.querySelectorAll('.sec').forEach(e=>e.classList.remove('act')); document.querySelectorAll('.d-btn').forEach(e=>e.classList.remove('act')); document.getElementById('sec-'+id).classList.add('act'); const b=document.querySelector('.d-btn[data-t="'+id+'"]'); if(b)b.classList.add('act'); };
+
+    const todayIdx = (new Date().getDay() + 6) % 7;
+    function markTodayActive() { if (!st.activeDays[todayIdx]) { st.activeDays[todayIdx] = 1; st.streak = (st.streak || 1) + 1; } }
+    function setPulse(p) { buzz(); st.pulse = p; save(); }
+
+    const save = () => { localStorage.setItem('ping_mono_v3', JSON.stringify(st)); draw(); };
+    const tabOrder = ['home', 'tasks', 'finance', 'notes', 'together'];
+    let currentTab = 'home';
+    const go = id => {
+      if (id === currentTab) return;
+      buzz();
+      const dir = tabOrder.indexOf(id) >= tabOrder.indexOf(currentTab) ? 'slide-right' : 'slide-left';
+      currentTab = id;
+      document.querySelectorAll('.sec').forEach(e => e.classList.remove('act', 'slide-right', 'slide-left'));
+      document.querySelectorAll('.d-btn').forEach(e => e.classList.remove('act'));
+      document.getElementById('sec-' + id).classList.add('act', dir);
+      const b = document.querySelector('.d-btn[data-t="' + id + '"]');
+      if (b) b.classList.add('act');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
     const openQ = () => { buzz(); document.getElementById('qMod').classList.add('open'); };
     const closeQ = () => document.getElementById('qMod').classList.remove('open');
     const addT = () => { const v=document.getElementById('tIn').value.trim(); if(!v)return; buzz(); st.t.unshift({id:Date.now(),txt:v,p:document.getElementById('tPri').value,d:false}); document.getElementById('tIn').value=''; save(); };
-    const togT = id => { buzz(); const x=st.t.find(i=>i.id===id); if(x)x.d=!x.d; save(); };
+    const togT = id => { buzz(); const x=st.t.find(i=>i.id===id); if(x){ x.d=!x.d; if(x.d) markTodayActive(); } save(); };
     const delT = (id,e) => { e.stopPropagation(); st.t=st.t.filter(i=>i.id!==id); save(); };
     const addN = () => { const b=document.getElementById('nB').value.trim(); if(!b)return; buzz(); st.n.unshift({id:Date.now(),t:document.getElementById('nT').value.trim()||'Заметка',b}); document.getElementById('nT').value=''; document.getElementById('nB').value=''; save(); };
     const delN = id => { st.n=st.n.filter(i=>i.id!==id); save(); };
-    const addX = () => { const t=document.getElementById('xT').value.trim(), a=parseFloat(document.getElementById('xA').value); if(!t||isNaN(a)||a<=0)return; buzz(); st.x.unshift({id:Date.now(),t,a,tp:document.getElementById('xTp').value,c:document.getElementById('xC').value}); document.getElementById('xT').value=''; document.getElementById('xA').value=''; save(); };
+    const addX = () => { const t=document.getElementById('xT').value.trim(), a=parseFloat(document.getElementById('xA').value); if(!t||isNaN(a)||a<=0)return; buzz(); st.x.unshift({id:Date.now(),t,a,tp:document.getElementById('xTp').value,c:document.getElementById('xC').value}); document.getElementById('xT').value=''; document.getElementById('xA').value=''; markTodayActive(); save(); };
     const delX = id => { st.x=st.x.filter(i=>i.id!==id); save(); };
 
     function pickRandom() {
@@ -291,9 +311,26 @@
     }
 
     function draw(hlId = null) {
-      const dn=st.t.filter(i=>i.d).length, tot=st.t.length, pct=tot?Math.round(dn/tot*100):0, left=tot-dn;
-      document.getElementById('hPct').textContent=pct+'%'; document.getElementById('rChip').textContent=`${dn} из ${tot} задач готово`;
-      document.getElementById('tLeftTag').textContent=`Осталось ${left}`; document.getElementById('nCntTag').textContent=`${st.n.length} записи`;
+      const dn=st.t.filter(i=>i.d).length, tot=st.t.length, left=tot-dn;
+      const score = Math.min(100, dn * 15 + st.x.length * 5 + (st.bonus || 0));
+      let rank = 'Starter';
+      if (score >= 85) rank = 'Zen Master';
+      else if (score >= 60) rank = 'Architect';
+      else if (score >= 30) rank = 'Focused';
+
+      document.getElementById('streakBadge').textContent = `⚡ ${st.streak || 1} DAYS`;
+      document.getElementById('rankBadge').textContent = rank;
+      document.getElementById('clarityVal').textContent = score + ' pts';
+      document.getElementById('rChip').textContent = `${dn} из ${tot} задач готово`;
+      document.getElementById('tLeftTag').textContent = `Осталось ${left}`;
+      document.getElementById('nCntTag').textContent = `${st.n.length} записи`;
+
+      const days = ['ПН','ВТ','СР','ЧТ','ПТ','СБ','ВС'];
+      document.getElementById('weekGrid').innerHTML = days.map((d, idx) => `<div class="day-box ${st.activeDays[idx] ? 'active' : ''}">${d}</div>`).join('');
+      document.querySelectorAll('.pulse-btn').forEach(b => b.classList.toggle('selected', b.dataset.p === st.pulse));
+      const hints = { low: 'Закрой 1 самую лёгкую задачу', mid: 'Отличный темп для главных дел', max: 'Запускай таймер на 25 минут!' };
+      document.getElementById('pulseHint').textContent = hints[st.pulse] || 'Выбери настрой';
+
       const rT=i=>`<div class="item ${hlId===i.id?'highlight':''}" onclick="togT(${i.id})"><div class="chk ${i.d?'dn':''}">${i.d?'✓':''}</div><div class="ib"><div class="it ${i.d?'dn':''}">${i.txt}</div><div class="is">${i.p}</div></div><span class="tag">${i.p}</span><button class="del" onclick="delT(${i.id},event)">×</button></div>`;
       document.getElementById('hList').innerHTML=st.t.slice(0,3).map(rT).join(''); document.getElementById('tList').innerHTML=st.t.map(rT).join('');
       document.getElementById('nList').innerHTML=st.n.map(i=>`<div class="item"><div class="chk dn">✎</div><div class="ib"><div class="it">${i.t}</div><div class="is">${i.b}</div></div><button class="del" onclick="delN(${i.id})">×</button></div>`).join('');
