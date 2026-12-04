@@ -76,6 +76,102 @@
     <div class="d-btn" data-t="finance" onclick="go('finance')"><span>₽</span><span>Finance</span></div>
     <div class="d-btn" data-t="notes" onclick="go('notes')"><span>✎</span><span>Notes</span></div>
   </nav>
-  <script src="app.js"></script>
+    <script>
+    const tg = window.Telegram && window.Telegram.WebApp;
+    try { if (tg) { tg.ready(); tg.expand(); tg.setHeaderColor('#09090B'); tg.setBackgroundColor('#09090B'); } } catch(e) {}
+    const buzz = () => { try { if (tg && tg.HapticFeedback) tg.HapticFeedback.impactOccurred('light'); } catch(e) {} };
+
+    const quotes = [
+      "«Делай — и всё будет. Маленький шаг сегодня сильнее идеального плана»",
+      "«Порядок снаружи начинается с ясности внутри»",
+      "«Дисциплина — это выбор между тем, чего хочешь сейчас, и тем, чего хочешь больше всего»",
+      "«Фокус на одном главном действии побеждает суету десяти мелких»"
+    ];
+    let qIdx = 0;
+    function nextQuote() { buzz(); qIdx = (qIdx + 1) % quotes.length; document.getElementById('hQuote').textContent = quotes[qIdx]; }
+
+    let secLeft = 1500, tInt = null;
+    function updTimer() { document.getElementById('tVal').textContent = String(Math.floor(secLeft/60)).padStart(2,'0') + ':' + String(secLeft%60).padStart(2,'0'); }
+    function toggleTimer() { buzz(); if (tInt) { clearInterval(tInt); tInt = null; document.getElementById('tBtn').textContent = '▶ Старт'; } else { document.getElementById('tBtn').textContent = '⏸ Пауза'; tInt = setInterval(() => { if (secLeft > 0) { secLeft--; updTimer(); } else { clearInterval(tInt); tInt = null; alert('Готово! +25 pts'); } }, 1000); } }
+    function resetTimer() { buzz(); clearInterval(tInt); tInt = null; secLeft = 1500; updTimer(); document.getElementById('tBtn').textContent = '▶ Старт'; }
+
+    let st = {
+      streak: 3, pulse: 'mid',
+      days: new Array(7).fill(0),
+      t: new Array(
+        {id:1,txt:'Finish important tasks',p:'Важно',d:true},
+        {id:2,txt:'Track your spending',p:'Сегодня',d:true},
+        {id:3,txt:'Купить продукты на вечер',p:'Сегодня',d:false},
+        {id:4,txt:'Почитать 30 минут',p:'Позже',d:false}
+      ),
+      n: new Array(
+        {id:1,t:'Концепция PING',b:'Меньше хаоса — больше ясности'},
+        {id:2,t:'Список покупок',b:'Авокадо, кофе, оливковое масло'}
+      ),
+      x: new Array(
+        {id:1,t:'Поступление',a:45000,tp:'income',c:'Доход'},
+        {id:2,t:'Кофе и завтрак',a:650,tp:'expense',c:'Еда'}
+      )
+    };
+    st.days[0] = 1; st.days[1] = 1; st.days[2] = 1;
+    try { const s = localStorage.getItem('ping_ok_v1'); if (s) st = JSON.parse(s); } catch(e) {}
+    const save = () => { try { localStorage.setItem('ping_ok_v1', JSON.stringify(st)); } catch(e) {} draw(); };
+
+    const order = new Array('home', 'tasks', 'finance', 'notes', 'together');
+    let cur = 'home';
+    function go(id) {
+      if (id === cur) return;
+      buzz();
+      const dir = order.indexOf(id) >= order.indexOf(cur) ? 'sr' : 'sl';
+      cur = id;
+      document.querySelectorAll('.sec').forEach(e => e.classList.remove('act', 'sr', 'sl'));
+      document.querySelectorAll('.d-btn').forEach(e => e.classList.remove('act'));
+      document.getElementById('sec-' + id).classList.add('act', dir);
+      const b = document.querySelector('.d-btn[data-t="' + id + '"]');
+      if (b) b.classList.add('act');
+    }
+
+    const openQ = () => { buzz(); document.getElementById('qMod').classList.add('open'); };
+    const closeQ = () => document.getElementById('qMod').classList.remove('open');
+    const setPulse = p => { buzz(); st.pulse = p; save(); };
+    const addT = () => { const v = document.getElementById('tIn').value.trim(); if (!v) return; buzz(); st.t.unshift({id:Date.now(),txt:v,p:document.getElementById('tPri').value,d:false}); document.getElementById('tIn').value = ''; save(); };
+    const togT = id => { buzz(); const x = st.t.find(i => i.id === id); if (x) x.d = !x.d; save(); };
+    const delT = (id, e) => { e.stopPropagation(); st.t = st.t.filter(i => i.id !== id); save(); };
+    const addN = () => { const b = document.getElementById('nB').value.trim(); if (!b) return; buzz(); st.n.unshift({id:Date.now(),t:document.getElementById('nT').value.trim() || 'Заметка',b}); document.getElementById('nT').value = ''; document.getElementById('nB').value = ''; save(); };
+    const delN = id => { st.n = st.n.filter(i => i.id !== id); save(); };
+    const addX = () => { const t = document.getElementById('xT').value.trim(), a = parseFloat(document.getElementById('xA').value); if (!t || isNaN(a) || a <= 0) return; buzz(); st.x.unshift({id:Date.now(),t,a,tp:document.getElementById('xTp').value,c:document.getElementById('xC').value}); document.getElementById('xT').value = ''; document.getElementById('xA').value = ''; save(); };
+    const delX = id => { st.x = st.x.filter(i => i.id !== id); save(); };
+
+    function pickRandom() {
+      buzz();
+      const open = st.t.filter(i => !i.d);
+      if (!open.length) { alert('Все задачи выполнены!'); return; }
+      draw(open[Math.floor(Math.random() * open.length)].id);
+    }
+
+    function draw(hlId) {
+      const dn = st.t.filter(i => i.d).length, tot = st.t.length;
+      const score = Math.min(100, dn * 15 + st.x.length * 5);
+      document.getElementById('cVal').textContent = score + ' pts';
+      document.getElementById('rChip').textContent = dn + ' из ' + tot + ' задач';
+      document.getElementById('tLeft').textContent = 'Осталось ' + (tot - dn);
+      document.getElementById('nCnt').textContent = st.n.length + ' записи';
+      const days = new Array('ПН','ВТ','СР','ЧТ','ПТ','СБ','ВС');
+      document.getElementById('wGrid').innerHTML = days.map((d, i) => '<div class="d-box ' + (st.days[i] ? 'act' : '') + '">' + d + '</div>').join('');
+      document.querySelectorAll('.p-btn').forEach(b => b.classList.toggle('sel', b.dataset.p === st.pulse));
+      const rT = i => '<div class="item ' + (hlId===i.id?'hl':'') + '" onclick="togT(' + i.id + ')"><div class="chk ' + (i.d?'dn':'') + '">' + (i.d?'✓':'') + '</div><div class="ib"><div class="it ' + (i.d?'dn':'') + '">' + i.txt + '</div><div class="is">' + i.p + '</div></div><button class="del" onclick="delT(' + i.id + ',event)">×</button></div>';
+      document.getElementById('hList').innerHTML = st.t.slice(0, 3).map(rT).join('');
+      document.getElementById('tList').innerHTML = st.t.map(rT).join('');
+      document.getElementById('nList').innerHTML = st.n.map(i => '<div class="item"><div class="chk dn">✎</div><div class="ib"><div class="it">' + i.t + '</div><div class="is">' + i.b + '</div></div><button class="del" onclick="delN(' + i.id + ')">×</button></div>').join('');
+      let inc = 0, exp = 0;
+      st.x.forEach(i => i.tp === 'income' ? inc += i.a : exp += i.a);
+      const bal = inc - exp;
+      document.getElementById('fSubT').textContent = bal.toLocaleString('ru-RU') + ' ₽';
+      document.getElementById('fBal').textContent = bal.toLocaleString('ru-RU') + ' ₽';
+      document.getElementById('fSub').textContent = 'Доходы +' + inc.toLocaleString('ru-RU') + ' ₽ • Расходы −' + exp.toLocaleString('ru-RU') + ' ₽';
+      document.getElementById('xList').innerHTML = st.x.map(i => '<div class="item"><div class="chk ' + (i.tp==='income'?'dn':'') + '">' + (i.tp==='income'?'+':'−') + '</div><div class="ib"><div class="it">' + i.t + '</div><div class="is">' + i.c + '</div></div><div style="font-weight:700">' + (i.tp==='income'?'+':'−') + i.a.toLocaleString('ru-RU') + ' ₽</div><button class="del" onclick="delX(' + i.id + ')">×</button></div>').join('');
+    }
+    draw();
+  </script>
 </body>
 </html>
